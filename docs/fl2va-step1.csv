@@ -1,0 +1,4 @@
+backend,images,route,width,height,frames_requested,steps_completed,packed_rows,tokens,baseline_qwen_vram_mib,est_qwen_vram_mib,qwen_vram_mib,baseline_step1_vram_mib,est_step1_vram_mib,step1_vram_mib,image_vae_vram_mib,est_prepare_working_set_mib,prepare_working_set_mib,est_prepare_private_mib,prepare_private_mib,est_step1_working_set_mib,step1_working_set_mib,est_step1_private_mib,step1_private_mib
+Kitchen,both,stock,1376,768,124,1,43126,2464,4301,4032,3857.77,6351,5454,4895.5,3383.78,5306,5283.8,8980,9044.8,25827,25817.8,30982,30960.1
+Kitchen,both,stock,1920,1088,124,1,84454,4480,5355,5024,4753.78,9695,9132,8535.5,4279.79,5411,5351.6,9891,10005.0,25955,25938.9,34705,34712.5
+Kitchen,both,rows_gpu,2560,1440,124,1,148414,7600,7273,6592,6065.79,7436,7436,6503.5,1751.77,5576,5456.9,11304,11414.2,26285,26230.5,33148,33064.1

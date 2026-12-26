@@ -1,0 +1,1795 @@
+{
+  "schema": 1,
+  "audio_guide_phases": {
+    "version": 1,
+    "scope": "Windows ComfyUI 0.49, FL2VA, cudaMallocAsync, W2, strict release before audio, PreGate, 20 res_multistep, streamed save, no Spectrum. RAM phases for fast disk only.",
+    "ram": {
+      "without_frames": {
+        "prepare_ws": 160,
+        "encode_ws": -32,
+        "sampling_ws": 144
+      },
+      "with_frames": {
+        "prepare_ws": 112,
+        "encode_ws": -96,
+        "sampling_ws": 96
+      },
+      "encode_private": 1088,
+      "sampling_private": {
+        "Kitchen": 96,
+        "Spark": 32
+      },
+      "note": "MiB, cold 864x480 124f, 1/3/15/30 s. Working set offsets from existing FL2VA preparation and sampling models. Private offsets are independent. During audio encoding use preparation WS adjusted for the conditioning release, plus transient resampling, then a private offset and the full encoder reserve estimate. For sampling only add retained input and cropped latent plus measured offsets. All offsets are empirical, not exact allocation sizes."
+    }
+  },
+  "reference_phases": {
+    "version": 1,
+    "scope": "Windows ComfyUI 0.49, W2 with reference W1, cudaMallocAsync, PreGate, streamed save, 20 res_multistep steps. No guide or Spectrum. The input pack is resolved at queue time.",
+    "kitchen": {
+      "residual_base": 1408,
+      "tiled_base": 1536,
+      "per_1k": 22,
+      "upper_rows": 144000,
+      "notes": "Subtract shape-based Kitchen workspace from observed full-run step peaks. At 25215, 85710 and 143430 rows the stock residuals were 1829, 3162 and 4490 MiB, tiled at most 2023, 3236 and 4519. Shared slope, separate offsets. Up to 124 frames only."
+    },
+    "w1_note": "Use the W1 reserved-memory measurements shared with Spark and two extra pool pages. Do not infer MLP scratch reuse from a file input.",
+    "ram": {
+      "spark_disk_adjust": -32,
+      "spark_resident_adjust": -8,
+      "spark_private_stock": -48,
+      "stream_square_bytes": 0.29,
+      "stream_base_adjust": -16,
+      "prepare_base_disk": 480,
+      "prepare_commit_disk": 2624,
+      "private_per_1k": 176,
+      "private_slope_after": 1800,
+      "private_late_per_1k": 240,
+      "disk_context_mib": 128,
+      "context_anchor": 4539,
+      "notes": "MiB except byte coefficients. Preparation uses empty AV latent geometry, CPU reference data and a separate resize envelope. Fast-disk context allowance scales up to the measured 4539-token mix. Private workspace rises with Qwen prefill."
+    }
+  },
+  "frame_phases": {
+    "version": 1,
+    "scope": "ComfyUI 0.49, cudaMallocAsync, FL2VA, W2 and Text/Vision boundary, PreGate, 20 res_multistep, streamed save. No guide or Spectrum. RAM phases apply to fast disk only.",
+    "stock_base": 1664,
+    "stock_per_1k": 24,
+    "stock_note": "Kitchen stock only, through 124 frames. Residual after shape-derived workspace grew by at most 23.2 MiB per 1000 rows between 17419, 43126 and 84454. Allow 1664 MiB fixed including later steps. Keep the original fit where lower. The two larger samples stop after step 1.",
+    "prepare_ws": 384,
+    "qwen_floor": 3328,
+    "qwen_base": 2688,
+    "qwen_per_1k": 500,
+    "qwen_guard_pages": 3,
+    "qwen_max_tokens": 7600,
+    "qwen_note": "Cold process dedicated MiB. Both images, 1210 / 2464 / 4480 / 7600 combined tokens, measured 3186 / 3858 / 4754 / 6066 MiB rounded up. Round to the allocator grid after adding a three-page allowance. Outside the interval above 7600 use the existing quadratic. Still images are VAE encoded serially within this envelope.",
+    "prepare_private_per_1k": 400,
+    "prepare_token_anchor": 800,
+    "sampling_ws": 352,
+    "sampling_private": -32,
+    "ram_note": "MiB. Read CPU storage once per allocation. Approximate the resized RGB batches separately. Preparation includes one canvas plus 384 MiB and Private growth with combined tokens. At sampling use a residual of 352 MiB plus two canvas equivalents; this is an empirical working-set adjustment, not a claim about tensor ownership. Cold 864x480, 1376x768, 1920x1088 and 2560x1440 FL2VA, 124 frames. Larger observations stop after step 1."
+  },
+  "spark_low_rows": {
+    "version": 4,
+    "pool_boundary_note": "Keep the last measured W1 floor until the streamed MLP estimate catches up. Multi-block concatenation depends on vision patches, independent of the text length. Do not extend the reduction in the plain LLM estimate outside its measured token range.",
+    "save_floor_mib": 3712,
+    "save_guard_pages": 1,
+    "spectrum_save_pages": 3,
+    "host_first_per_1k": 0.32,
+    "host_first_min_pages": 2,
+    "gpu_first_min_pages": 1,
+    "guard_note": "One pool page for GPU tiles, two for host (21 MiB observed initial shortfall plus one page). Keep that reserve bounded by the next-step allocation. For short guarded reference streams, also enforce the measured W1 pool floor. A 4539-token stream reached 4021.81 MiB despite 50 successful reuses.",
+    "llm_middle": [4539, 2976],
+    "source": "ComfyUI 0.49 Windows, cudaMallocAsync. Independent Spark envelopes for cold runs. The save floor covers 3644.54 MiB at 864x480 plus two rounded pages. Allow an extra page above the spatial model (the 2K host gap was 1.43 MiB), and cover a stock Spectrum increase up to 96.01 MiB without duplicating the split allowance. Host step 1 peak above the old line by up to 99 MiB at 386790 rows: round 99 to 128 MiB at about 400k rows. W1 reserved 2976 MiB at 4539 tokens. No change to Spark workspace or to the history allocation. Beyond 362 frames these are extrapolations."
+  },
+  "kitchen_stock_extent": {
+    "tiled_guard_mib": 32,
+    "tiled_source": "Above the dense calibration range, for two head groups with no image or guide. The 350338-row GPU split exceeded the live estimate by 1.574 MiB at step 2. Add one 32 MiB pool page after the boundary floor, capped at the previous estimate for each path.",
+    "max_frame_rows": 3600,
+    "source": "FL2VA dense Kitchen, same live tensors through 80 x 45 spatial tokens per frame. Beyond the original calibration rows this is an extrapolation. Count conditioning and audio in full."
+  },
+  "kitchen_stock_live": {
+    "version": 1,
+    "max_frames": 362,
+    "max_rows": 133998,
+    "fixed_mib": 1152,
+    "pool_pages": 7,
+    "latent_equivalents": [8, 10],
+    "source": "ComfyUI 0.49 FL2VA, batch 1, fast disk, cudaMallocAsync, 20-step res_multistep. Dense Kitchen only. FP32 AV latent equivalents fitted to torch peaks at the step callbacks. Allow 1 page for the remaining allocation, 5 for observed pool slack and 1 for variation. Round the remaining process component up to 1152 MiB. Step callbacks and process peaks need not coincide."
+  },
+  "kitchen_low_rows": {
+    "version": 2,
+    "source": "ComfyUI 0.49, cudaMallocAsync. Kitchen two-group 20-step process peaks, 864x480 and 1376x768, 124 frames, larger of Spectrum off/on (rounded up). The largest observed difference between the Spectrum off/on measurements was 112 MiB. Allow one such spread, rounded up to a pool page. Interpolate back to the shared fit at its first measured step 2.",
+    "grouped_rows_mib": [
+      [
+        15783,
+        1882
+      ],
+      [
+        38982,
+        2339
+      ]
+    ],
+    "spread_mib": 112,
+    "grouped_max_frames": 124,
+    "pool_grid_mib": 32,
+    "pregate": "Cold process, sequential tests sharing the pool. The original test runs on the requested size first. With cudaMallocAsync, 14985, 38184 and 75480 request rows each ended at 2496 MiB reserved including the 110424-row test. Use the rounded largest individual need plus the process baseline in the low-row profile only.",
+    "llm_tokens_mib": [
+      [
+        4146,
+        2880
+      ],
+      [
+        6635,
+        3904
+      ]
+    ],
+    "llm_note": "W1 with input embedding release only, no streamed inputs. Original reserved measurements at 4146, 4539, 6635 tokens: 2880, 2976, 3904 MiB. Interpolate the outer measurements and allow two further pool pages. The VAE and all fallback paths are unchanged. For multiple vision blocks, count one extra FP32 DeepStack copy during concatenation, before the embedding release. This is a workspace allowance, not an additional LLM allocation.",
+    "deepstack": {"width": 5120, "levels": 3, "element_bytes": 4},
+    "llm_extra_pages": 2
+  },
+  "reference_encode": {
+    "version": "ref2va-049-w1-embedding-v1",
+    "policy": "ref_vae_w1_embedding_v1",
+    "status": "provisional",
+    "structure": {
+      "tile_side": 256,
+      "clip_frames": 17,
+      "source": "ComfyUI 0.49 MiniMaxH3VideoVAE split_tiles and encode_temporal. Each final partial video clip repeats its last frame up to clip_length."
+    },
+    "reserved_grid_mib": 32,
+    "vae_base_mib": 1120,
+    "vae_video_tile_mib": 1376,
+    "vision_base_mib": 2304,
+    "vision_reserved_mib": 224,
+    "vision_min_reserved_mib": 448,
+    "per_patch": 0.22,
+    "per_largest_block_patch": 0.15,
+    "llm_base_mib": 1120,
+    "llm_reserved_mib": 192,
+    "llm_min_reserved_mib": 1344,
+    "per_token": 0.58,
+    "llm_quadratic_source": "text_vision_encode_a_on",
+    "fallback_llm_base_mib": 2848,
+    "fallback_vision_extra_mib": 512,
+    "fallback_vision_tile_floor_mib": 1536,
+    "source": "Windows ComfyUI 0.49 Ref2VA, 2026-12-17. Provisional MiB envelopes from process dedicated and torch reserved. VAE still/partial/full tile 1094/1560/2470. Full tile coefficient rounds 2470 minus base 1120 to 1376. Vision dedicated minus reserved about 2299. Earlier LLM reserved at 1634/4146/4539/6635 tokens 1152/2144-2816/2720-3072/4672. W2 control dedicated minus reserved up to 2818.562, VAE residual 512, full video tile reserved carried into vision 1536. With W1 and embedding release, LLM dedicated minus reserved 1045.8-1089.8, reserved at 4146/4539/6635 tokens 2880/2976/3904. Corresponding vision peaks 3369/3387/3739. Short video and host runs VAE/vision/LLM peaks 2424/2651/2164 and 2470/2729/2434, host LLM reserved 1344. Grid and coefficients are empirical. Workflow margin is separate."
+  },
+  "stream_reference_ram": {
+    "version": "win049-stream-20step-v1",
+    "ws_base_mib": 303,
+    "ws_per_token_squared_bytes": 0.55,
+    "private_extra_mib": {
+      "host": 384,
+      "rows_gpu": 576,
+      "stock": 0
+    },
+    "source": "ComfyUI 0.49 Windows Spark cold. WS linear fit on conditioning tokens squared shifted to upper residual. Private per-path maximum positive residual rounded up to 32 MiB. Empirical, not allocation sizes. 7 samples, 4539-20419 tokens."
+  },
+  "stream_reference_mlp": {
+    "version": "stream-mlp-v2",
+    "hidden": 5120,
+    "intermediate": 25600,
+    "hidden_equivalent": 7,
+    "mul_buffers": 2,
+    "allocator_mlp_buffers": 1.5,
+    "source": "ComfyUI 0.49 NVIDIA FP32 Qwen3VL 32B, W1 + SiLU product reuse. Causal mask and prefill workspace. Pool allowance expressed in MLP temporaries. Provisional."
+  },
+  "ram_phases": {
+    "version": "windows-049-cold-v1",
+    "scope": "Indicative per-PID MiB on Windows, cudaMallocAsync, streamed save, 20 steps. Phase maxima may occur at different times. Model storage auto uses the larger preparation estimate. Split estimates use live workspace bytes, not VRAM budget floors.",
+    "prepare": {
+      "disk_ws": 4800, "ram_ws": 18304, "disk_ref": 576, "ram_ref": 1664,
+      "pregate_private_base_mib": 4704,
+      "token_square_bytes": 2.5, "per_1k": 2, "disk_private": 3008, "ram_private": 2688,
+      "ref_private": 1152, "ref_token_anchor": 4539, "ref_private_per_1k": 550
+    },
+    "spark": {
+      "disk_adjust": 32, "ram_adjust": -176, "spectrum_adjust": -48,
+      "stream_square_bytes": 0.55, "private_base": 96, "private_per_1k": 2,
+      "private_limit": 352, "spectrum_private": 128
+    },
+    "dense": {"base_adjust": -256, "private_base": 1376, "private_per_1k": 48},
+    "kitchen": {
+      "private_base": 1472, "private_per_1k": 24, "route_extra": {"stock": 0, "rows_gpu": 96, "host": 192},
+      "curve_start": 230000
+    },
+    "step_growth": {"resident": 32, "private_per_1k": 2, "limit": 384}
+  },
+  "ram_estimate": {
+    "version": "windows-t2v-048-r1",
+    "kitchen": {
+      "version": "windows-kitchen-049-r2",
+      "base_adjust_mib": {"stock": -240, "rows_gpu": -112, "host": -112},
+      "reference_overhead_mib": 512,
+      "reference_checkpoint_mib": 19999,
+      "min_observed_checkpoint_mib": 19345,
+      "private_intercept_mib": -1850,
+      "private_per_1k_mib": 13.23,
+      "scope": "Informational Windows 0.49, cold single process, 124 frames, 20 steps. FL2VA text and Ref2VA 9 images + 3 clips, 864x480 and 1920x1088. WS residuals rounded to 16 MiB. Private offset fitted to median (Private - WS - revised sampling) per layout, capped at zero. Checkpoint adjustment approximates the mapped size delta for explicit Ref2VA weights in the observed size interval only."
+    },
+    "base_mib": 25600,
+    "per_1k": 2,
+    "private_offset_mib": {
+      "stock": 512,
+      "rows_gpu": 256,
+      "host": 512,
+      "kitchen": -1024
+    }
+  },
+  "spark_tiles": {
+    "version": "spark-048-hg4-arch-v5",
+    "probe_reserved_mib": 438,
+    "probe_note": "2241 rows x 56 heads vs HG4, 2 passes. Cold torch reserved observed 438 MiB on SM89. Add stock_base as a separate per-process envelope, not a measured dedicated peak. Other GPUs extrapolated.",
+    "max_rows": 450000,
+    "base_mib": 1536,
+    "per_1k": 4,
+    "later_mib": 96,
+    "later_per_1k": 1,
+    "tail_mib": 64,
+    "tail_spectrum_mib": 128,
+    "scope": "Ordered auto selection after stock. 4 x 14 heads, 7-head routing, split eigh, row projection, contiguous BF16, no dense fallback. T2V 124f measured 38982 and 76278 rows ON/OFF, 55521 ON, 133998 OFF. 386790 rows, 2560x1440 362f T2V, host path with Spectrum disabled, completed. No stock Spark comparison at 362f.",
+    "source": "PID dedicated samples. Host pinned bytes = 3*T*14*128*2, excluded from VRAM. Separate post-sampling reserve, rounded up to a 32 MiB grid: OFF 64 MiB after the SM89 multi-image host run at 133998 rows measured 5568.65 versus the shared decode line 5534 (+34.65). ON total 192 MiB unchanged (observed +156.56). This is calibration, not independent validation."
+  },
+  "spark_estimate": {
+    "version": "spark-048-0243-v1",
+    "min_tokens": 12288,
+    "stock_base": 1664,
+    "stock_per_1k": 9,
+    "tile_base": 1600,
+    "tile_per_1k": 5,
+    "spectrum_per_1k": 2,
+    "deep_sort_mib": 4176,
+    "scope": "ComfyUI 0.48.0 / comfy-kitchen 0.2.43, ordered Spark H3, B1, BF16, 56x128, 20%, tau 1.3, T2V 20 steps, 4070 Ti SUPER. HG4 comparison and selection use spark_tiles.",
+    "source": "2026-12-13: process PDH during sampling, 38982 and 76278 rows OFF/ON, 133998 OFF. Remainder after simultaneous tensor and CUDA storage, MiB + MiB per 1000 rows. Spectrum assumes standard system_ram. 386790 rows: host 2 steps only. Deep sort surcharge extrapolated from AIMDO difference before/after splitting at 14336 matrices. Not a measured stock long run."
+  },
+  "calibration_id": "h3-planner-vram-2026-11-21-v5",
+  "note": "Kitchen uses historical RTX 4070 Ti SUPER measurements, including the original 0.42.1 calibration. Spark and RAM extensions target the 0.48.0 stack. Historical workflow names identify the data source only.",
+  "estimation_margin_mib": 512,
+  "profiles": {
+    "interactive": {
+      "user_headroom_mib": 2048,
+      "note": "the default: the headroom the generation leaves for the OS, the screen and light work"
+    },
+    "dedicated": {
+      "user_headroom_mib": 0,
+      "note": "the GPU is used by the generation alone"
+    },
+    "custom": {
+      "user_headroom_mib": null,
+      "note": "user_headroom_mib of the planner node"
+    }
+  },
+  "user_headroom": {
+    "min": 0,
+    "max": 32768,
+    "step": 256,
+    "default": 2048
+  },
+  "routes": [
+    "all_kitchen"
+  ],
+  "phases": [
+    "text_vision_encode",
+    "keyframe_vae_encode",
+    "step1",
+    "step2_n",
+    "final_layer_self_test",
+    "video_decode_save",
+    "audio_decode"
+  ],
+  "phase_status": {
+    "text_vision_encode": "provisional",
+    "keyframe_vae_encode": "covered_by_other_phase",
+    "step1": "provisional",
+    "step2_n": "provisional",
+    "final_layer_self_test": "provisional",
+    "video_decode_save": "provisional",
+    "audio_decode": "provisional"
+  },
+  "route_phase_status": {
+    "all_kitchen": {
+      "step1": "provisional",
+      "step2_n": "provisional"
+    }
+  },
+  "all_kitchen_candidates": [
+    {
+      "id": "all_kitchen_khg2",
+      "groups": null,
+      "nocopy": null,
+      "kitchen_head_groups": 2,
+      "speed_rank": 1
+    }
+  ],
+  "model": {
+    "heads": 56,
+    "head_dim": 128,
+    "fc1_weight_bytes": 308281344,
+    "qkv_weight_bytes": 231211008,
+    "note": "MiniMax H3 sizes; the live run reads the shapes of the loaded model"
+  },
+  "layout": {
+    "spatial_divisor": 32,
+    "latent_frame_period": 17,
+    "latent_frame_offset": 5,
+    "latent_t_per_period": 5,
+    "latent_t_base": 2,
+    "fps": 24,
+    "audio_latent_fps": 40,
+    "note": "comfy_extras/nodes_minimax_h3.py (ComfyUI 0.42.1): temporal_shape, 32-aligned canvas. Rows per latent frame = (height/16/2) x (width/16/2). 1376x768 124f: 37 latent frames, 1032 rows each, 207 audio latent frames (414 rows)"
+  },
+  "text_rows": {
+    "status": "provisional",
+    "image_extra_tok": 8,
+    "chars_per_token_upper": 4.0,
+    "default_prompt_chars": 1000,
+    "note": "text rows = text_tok + image_tok, image_tok = images x ((width/32) x (height/32) + 8). text_tok is the number of tokens the ComfyUI MiniMaxH3Tokenizer gives the prompt (counted on the CPU by the planner node; checked 2026-11-19: 101 / 1,805 / 3,612 / 28,903 characters -> 20 / 384 / 768 / 6,144). When no token count is given (tokenizer unavailable, and the live display) text_tok is estimated from the characters: ceil(chars / chars_per_token_upper). The measured ratio is 4.7-5.05 characters per token, so 4.0 never falls below the token count of those prompts (a language with more tokens per character, e.g. Japanese, is NOT measured). default_prompt_chars is used when the planner cannot find the prompt."
+  },
+  "process_baseline": {
+    "status": "provisional",
+    "outside_torch_mib": 720,
+    "source": "vc_2026-11-19.json, 15 runs: dedicated_at_gate_mib - torch_reserved_mib at the gate was 720 MiB in every run (784-64 ... 1434-714)",
+    "dedicated_at_gate_points": [
+      {
+        "tag": "VC_640_i2v",
+        "rows": 9386,
+        "dedicated_at_gate_mib": 784,
+        "torch_reserved_mib": 64
+      },
+      {
+        "tag": "VC_640_fl2v",
+        "rows": 9834,
+        "dedicated_at_gate_mib": 802,
+        "torch_reserved_mib": 82
+      },
+      {
+        "tag": "VC_1024_i2v",
+        "rows": 23270,
+        "dedicated_at_gate_mib": 876,
+        "torch_reserved_mib": 156
+      },
+      {
+        "tag": "VC_1024_fl2v",
+        "rows": 24430,
+        "dedicated_at_gate_mib": 872,
+        "torch_reserved_mib": 152
+      },
+      {
+        "tag": "VC_1376_i2v",
+        "rows": 41054,
+        "dedicated_at_gate_mib": 944,
+        "torch_reserved_mib": 224
+      },
+      {
+        "tag": "VC_1376_fl2v",
+        "rows": 43126,
+        "dedicated_at_gate_mib": 962,
+        "torch_reserved_mib": 242
+      },
+      {
+        "tag": "VC_1920_i2v",
+        "rows": 80366,
+        "dedicated_at_gate_mib": 1220,
+        "torch_reserved_mib": 500
+      },
+      {
+        "tag": "VC_1920_fl2v",
+        "rows": 84454,
+        "dedicated_at_gate_mib": 1136,
+        "torch_reserved_mib": 416
+      },
+      {
+        "tag": "VC_2560_i2v",
+        "rows": 141206,
+        "dedicated_at_gate_mib": 1340,
+        "torch_reserved_mib": 620
+      },
+      {
+        "tag": "VC_2560_fl2v",
+        "rows": 148414,
+        "dedicated_at_gate_mib": 1434,
+        "torch_reserved_mib": 714
+      }
+    ]
+  },
+  "final_layer_self_test": {
+    "status": "provisional",
+    "head_width": 5376,
+    "head_out": 96,
+    "extra_mib": 64,
+    "note": "need = test_bytes(rows) + rows x 96 x 4 + 64 MiB, judged as need + margin <= free - user_headroom (final_layer_pinned.self_tests). Checked against 17 single-test measurements (2026-11-18) and the 15 runs of 2026-11-19: never below the measured growth. The planner assumes the pinned final layer (the node default) and the request's own video rows."
+  },
+  "all_kitchen_step1": {
+    "status": "provisional",
+    "note": "step 1 of All Kitchen has its own phase model, phase_models.step1_all_kitchen (10 points, 9,834-401,206 rows); it shares one quadratic with phase_models.step2_n_all_kitchen."
+  },
+  "uncalibrated_phase_note": "every phase has a provisional prediction; a phase with status uncalibrated would make the plan INCOMPLETE (a warning, no block) and the display says the safety judgement of the whole run is not complete.",
+  "outside_calibration": {
+    "max_rows": 401206,
+    "max_rows_role": "provenance: the full rows of the largest layout run (2560x1440 362f first+last, text 384 + image 7,216 = 7,600 tokens). Not read by the plan; coverage_structural_rows_max is.",
+    "coverage_structural_rows_max": 393606,
+    "coverage_structural_rows_max_source": {
+      "tag": "2560_fl2v_hg8",
+      "rows": 401206,
+      "total_conditioning_tokens": 7600,
+      "structural_rows": 393606
+    },
+    "coverage_structural_rows_note": "the layout rows the ranges are judged with are the STRUCTURAL rows (rows_estimate - total_conditioning_tokens = the video, audio and keyframe rows): a long prompt or a second image is never a reason to leave a rows range, and no token count (not even the 7,600 of the measurements, which is only provenance) enters the judgement. Every end of every range is converted with the tokens of the run that defined it, point by point (a table is in each phase model and in check_baseline.step1_start_lower). The formulas themselves get the real rows.",
+    "note": "The largest measured structural layout has 393,606 rows (2560x1440, 362 frames, first and last images, 401,206 total rows minus 7,600 conditioning tokens). Exceeding the measured layout or phase range marks the estimate as extrapolated. VRAM budget, live memory checks and execution limits still apply."
+  },
+  "check_baseline": {
+    "note": "S_cal of the pre-run check: the lower line of the process use at the time of the check in the calibration runs. need = (largest predicted peak of the target phases) - S_cal + margin. The current process use (torch total - torch free) is only recorded: a cache left over would be counted at the peak and the need underestimated.",
+    "pre_node6_mib": 183,
+    "step1_start_lower": {
+      "intercept_mib": 520.0,
+      "rows_coef": 0.0066,
+      "measured_range": {
+        "rows": [
+          8938,
+          401206
+        ]
+      },
+      "coverage_structural_rows": {
+        "rows": [
+          8554,
+          393606
+        ]
+      },
+      "coverage_structural_rows_source": {
+        "low": {
+          "tag": "VF_640_t2v",
+          "rows": 8938,
+          "total_conditioning_tokens": 384,
+          "structural_rows": 8554
+        },
+        "high": {
+          "tag": "2560_fl2v_hg8",
+          "rows": 401206,
+          "total_conditioning_tokens": 7600,
+          "structural_rows": 393606
+        }
+      },
+      "coverage_structural_rows_note": "coverage (inside the measured range or not, OUTSIDE_CALIBRATION, PROVISIONAL_UNMEASURED, clamped) is judged on the structural rows of the layout (layout_rows_for_coverage = rows_estimate - total_conditioning_tokens: the video, audio and keyframe rows), against this range. Each end is the structural rows of the measurement that defined it (rows - the total_conditioning_tokens of that run); measured_range keeps the original full rows as provenance. The formulas (VRAM, attention, step) are evaluated at the real rows.",
+      "outside_range_mib": 786,
+      "outside_range_note": "rows outside measured_range (below 8,938, or above 401,206 where the plan blocks anyway): the smallest step-1 start value measured (786 MiB); the line is not extrapolated, because that would make need small and unsafe",
+      "fit": "least squares over the 17 step-1 start values, intercept lowered to the largest negative residual, rounded down to 10 MiB",
+      "cap_mib": 2200,
+      "cap_note": "S_cal = min(520 + 0.0066 x rows, cap_mib) inside the measured rows (8,938-401,206); the line is not extrapolated and the cap is the calibrated cap (2026-11-20) (2,200 MiB, 116 MiB under the smallest of the four 2K step-1 start values, 2,316). 2,316 MiB was NOT adopted (it is a measured point with no room); it appears only for reference comparison.",
+      "rejected_cap_mib": 2316
+    }
+  },
+  "pre_run_check": {
+    "nvml_unavailable_policy": {
+      "interactive": "stop",
+      "custom": "stop",
+      "dedicated": "warn"
+    },
+    "note": "What the pre-run check does when NVML cannot be read (provisional default, the review recommends it): interactive and custom stop, dedicated warns and goes on. The planner widget allow_without_live_check turns a stop into a warning. This one key is the only place the default is set.",
+    "race_note": "The check cannot prevent another application from taking VRAM after the check."
+  },
+  "hard_limits": {
+    "max_conditioning_tokens": 262144,
+    "max_conditioning_tokens_source": "Qwen3VL_8BConfig.max_position_embeddings = 262144 (ComfyUI 0.42.1 comfy/text_encoders/llama.py:366; Qwen3VL_32BConfig, the MiniMax H3 text encoder, inherits it). The stock code does not enforce it; it is the context the model declares, so a conditioning longer than that is stopped.",
+    "max_text_tokens": 99999999,
+    "max_text_tokens_source": "Qwen3VLSDTokenizer max_length=99999999 (comfy/text_encoders/qwen3vl.py:151): MiniMaxH3Tokenizer.add_text raises \"MiniMax H3 text segment exceeds the supported prompt length.\" (comfy/text_encoders/minimax.py:161) when the text does not fit one batch",
+    "note": "the only things about tokens that stop a run (besides the VRAM budget, the NVML check and the layout check)"
+  },
+  "outside_phase_policy": {
+    "with_planner": "block",
+    "without_planner": "warn"
+  },
+  "outside_phase_policy_note": "The block and warn values are legacy configuration fields. Current planners report extrapolation above the measured range and clamp applicable variables below their measured minimum. Coverage alone never blocks a request. The allow_uncalibrated input is retained for compatibility.",
+  "resolution": {
+    "source": "MiniMaxH3ResolutionPlanner: _H3_ASPECT_RATIOS, _H3_BASE_SHORT_EDGE, _H3_DIMENSION_MULTIPLE, _H3_ASPECT_TOLERANCE, _nearest_h3_dimensions",
+    "aspect_ratios": {
+      "1:1": [
+        1.0,
+        1.0
+      ],
+      "5:4": [
+        5.0,
+        4.0
+      ],
+      "4:3": [
+        4.0,
+        3.0
+      ],
+      "3:2": [
+        3.0,
+        2.0
+      ],
+      "16:10": [
+        16.0,
+        10.0
+      ],
+      "16:9": [
+        16.0,
+        9.0
+      ],
+      "2:1": [
+        2.0,
+        1.0
+      ],
+      "21:9": [
+        21.0,
+        9.0
+      ],
+      "2.39:1": [
+        2.39,
+        1.0
+      ]
+    },
+    "base_short_edge": 480,
+    "multiple": 32,
+    "aspect_tolerance": 0.02,
+    "scale": {
+      "min": 0.5,
+      "max": 4.0,
+      "step": 0.05,
+      "default": 1.6
+    },
+    "default_aspect_ratio": "4:3",
+    "default_portrait_mode": true,
+    "frames": {
+      "min": 5,
+      "max": 3600,
+      "step": 17,
+      "default": 345,
+      "trained_max": 362,
+      "trained_max_source": "MiniMaxH3ResolutionPlanner._H3_TRAINED_MAX_FRAMES (workflow validation reference)",
+      "grid": "frames % 17 == 5 (ComfyUI rounds anything else up silently; the planner refuses it)"
+    }
+  },
+  "phase_models": {
+    "text_vision_encode": {
+      "status": "provisional",
+      "kind": "text_vision",
+      "formula": "peak = intercept + image_const x [images > 0] + image_tok_coef x image_tok + tok_coef x tok + tok_sq_coef x tok^2;  tok = text_tok + image_tok",
+      "intercept_mib": 3059.4499698168297,
+      "image_const_mib": 1315.0574965764124,
+      "image_tok_coef": 0.19659231906192876,
+      "tok_coef": 0.347716565667748,
+      "tok_sq_coef": 2.094283854603418e-05,
+      "fit": "least squares, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_raised_mib": 210,
+      "fit_note": "refitted on 29 points: the 24 of the first fit and the 5 AR runs (portrait 768x1376, 1:1 1088x1088, 4:3 1024x768, 2.39:1 1824x768, 21:9 portrait 1088x2528; 124f first+last). The 5 runs were first used as a prior check of the earlier line: it was at or above the measurement in 23 of 25 phases and below it in 2 (step 2..N at 1824x768 by 35 MiB, text at 1088x2528 by 71 MiB), both inside the 512 MiB margin. Room now +0.5..+509.9 MiB.",
+      "fit_source_range": {
+        "text_tok": [
+          20,
+          6144
+        ],
+        "total_tok": [
+          20,
+          7600
+        ],
+        "image_count": [
+          0,
+          2
+        ]
+      },
+      "fit_source_max_text_tokens": 6144,
+      "fit_source_max_total_tokens": 7600,
+      "fit_source_note": "provenance only (the range of the 29 points the line was fitted on). It is NOT a limit: no status, no FIT / BLOCK / WARNING, no candidate selection and no clamp uses it; the real token counts go into the formula as they are. The formula of a graph without H3TextVisionBoundary (a1_a2_a3) is this one (the larger).",
+      "points": [
+        {
+          "tag": "TK_640_t2v_s",
+          "images": 0,
+          "text_tok": 20,
+          "image_tok": 0,
+          "tok": 20,
+          "measured_mib": 2786
+        },
+        {
+          "tag": "VF_640_i2v_pshort",
+          "images": 1,
+          "text_tok": 20,
+          "image_tok": 228,
+          "tok": 248,
+          "measured_mib": 4200
+        },
+        {
+          "tag": "VF_1376_t2v",
+          "images": 0,
+          "text_tok": 384,
+          "image_tok": 0,
+          "tok": 384,
+          "measured_mib": 2966
+        },
+        {
+          "tag": "VF_640_t2v",
+          "images": 0,
+          "text_tok": 384,
+          "image_tok": 0,
+          "tok": 384,
+          "measured_mib": 2966
+        },
+        {
+          "tag": "VF_640_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 228,
+          "tok": 612,
+          "measured_mib": 4194
+        },
+        {
+          "tag": "TK_640_t2v_l",
+          "images": 0,
+          "text_tok": 768,
+          "image_tok": 0,
+          "tok": 768,
+          "measured_mib": 3002
+        },
+        {
+          "tag": "VF_640_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 456,
+          "tok": 840,
+          "measured_mib": 4702
+        },
+        {
+          "tag": "VF_1024_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 584,
+          "tok": 968,
+          "measured_mib": 4830
+        },
+        {
+          "tag": "VF_640_i2v_plong",
+          "images": 1,
+          "text_tok": 768,
+          "image_tok": 228,
+          "tok": 996,
+          "measured_mib": 4714
+        },
+        {
+          "tag": "VF_1376_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 1040,
+          "tok": 1424,
+          "measured_mib": 4996
+        },
+        {
+          "tag": "TK_640_t2v_x2",
+          "images": 0,
+          "text_tok": 1536,
+          "image_tok": 0,
+          "tok": 1536,
+          "measured_mib": 3554
+        },
+        {
+          "tag": "VF_1024_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 1168,
+          "tok": 1552,
+          "measured_mib": 4990
+        },
+        {
+          "tag": "VF_1920_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 2048,
+          "tok": 2432,
+          "measured_mib": 5540
+        },
+        {
+          "tag": "VF_1376_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 5574
+        },
+        {
+          "tag": "VF_1376_fl2v_248",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 5574
+        },
+        {
+          "tag": "VF_1376_fl2v_362",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 5574
+        },
+        {
+          "tag": "VF_1376_fl2v_62",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 5574
+        },
+        {
+          "tag": "TK_640_t2v_x4",
+          "images": 0,
+          "text_tok": 3072,
+          "image_tok": 0,
+          "tok": 3072,
+          "measured_mib": 4174
+        },
+        {
+          "tag": "TK_640_i2v_x4",
+          "images": 1,
+          "text_tok": 3072,
+          "image_tok": 228,
+          "tok": 3300,
+          "measured_mib": 5488
+        },
+        {
+          "tag": "VF_2560_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 3608,
+          "tok": 3992,
+          "measured_mib": 6484
+        },
+        {
+          "tag": "VF_1920_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 4096,
+          "tok": 4480,
+          "measured_mib": 6648
+        },
+        {
+          "tag": "TK_640_t2v_x8",
+          "images": 0,
+          "text_tok": 6144,
+          "image_tok": 0,
+          "tok": 6144,
+          "measured_mib": 5834
+        },
+        {
+          "tag": "TK_640_i2v_x8",
+          "images": 1,
+          "text_tok": 6144,
+          "image_tok": 228,
+          "tok": 6372,
+          "measured_mib": 7200
+        },
+        {
+          "tag": "VF_2560_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 7216,
+          "tok": 7600,
+          "measured_mib": 9456
+        },
+        {
+          "tag": "AR_1024x768_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 1552,
+          "tok": 1936,
+          "measured_mib": 5306
+        },
+        {
+          "tag": "AR_1088x1088_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2328,
+          "tok": 2712,
+          "measured_mib": 5732
+        },
+        {
+          "tag": "AR_1088x2528_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 5388,
+          "tok": 5772,
+          "measured_mib": 8138
+        },
+        {
+          "tag": "AR_1824x768_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2752,
+          "tok": 3136,
+          "measured_mib": 5936
+        },
+        {
+          "tag": "AR_768x1376_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 5574
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "fit_and_check_same_points": true,
+      "point_count": 29,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check"
+    },
+    "text_vision_encode_a_on": {
+      "status": "provisional",
+      "kind": "text_vision",
+      "applies_to": "a graph whose text encode (MiniMaxH3ImageToVideo clip) comes through an H3TextVisionBoundary with mode a1_a2_a3; a graph without it, or whose mode is off / a link / not readable, uses text_vision_encode",
+      "formula": "peak = intercept + image_const x [image_count > 0] + image_tok_coef x image_tok + tok_coef x tok + tok_sq_coef x tok^2;  tok = text_tok + image_tok = total_conditioning_tokens",
+      "intercept_mib": 3055.262283727352,
+      "image_const_mib": 167.15911193364508,
+      "image_tok_coef": 0.03683178205665345,
+      "tok_coef": 0.36224394166034274,
+      "tok_sq_coef": 1.785959335620646e-05,
+      "fit": "least squares on 29 measurements with the A ON (H3TextVisionBoundary a1_a2_a3), intercept raised to the largest positive residual, rounded up to 10 MiB (raised 210 MiB) (2026-11-20 refit)",
+      "fit_raised_mib": 210,
+      "fit_source": "te_r29_fit_2026-11-20.json (refit): 29 points, A ON (H3TextVisionBoundary a1_a2_a3) premise, the largest total 7,600 tokens (2560x1440 first+last); room +4.1 .. +456.6 MiB over the 29 points",
+      "fit_source_max_text_tokens": 6144,
+      "fit_source_max_total_tokens": 7600,
+      "fit_source_note": "provenance only (the range of the points): no status, FIT / BLOCK / WARNING, candidate selection or clamp uses it. 2K FL2V (text 528 + image 7,216 = 7,744) is evaluated by the same line; its measurement is the 30th point to add after the GPU run (a point that falls above the line is a reason to raise the line, never to add a token limit).",
+      "points": [
+        {
+          "tag": "NR29_TK_640_t2v_s",
+          "images": 0,
+          "text_tok": 20,
+          "image_tok": 0,
+          "tok": 20,
+          "measured_mib": 2786,
+          "refit_mib": 3062.5
+        },
+        {
+          "tag": "NR29_VF_640_i2v_pshort",
+          "images": 1,
+          "text_tok": 20,
+          "image_tok": 228,
+          "tok": 248,
+          "measured_mib": 2996,
+          "refit_mib": 3321.8
+        },
+        {
+          "tag": "NR29_VF_1376_t2v",
+          "images": 0,
+          "text_tok": 384,
+          "image_tok": 0,
+          "tok": 384,
+          "measured_mib": 2966,
+          "refit_mib": 3197.0
+        },
+        {
+          "tag": "NR29_VF_640_t2v",
+          "images": 0,
+          "text_tok": 384,
+          "image_tok": 0,
+          "tok": 384,
+          "measured_mib": 2966,
+          "refit_mib": 3197.0
+        },
+        {
+          "tag": "NR29_VF_640_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 228,
+          "tok": 612,
+          "measured_mib": 3010,
+          "refit_mib": 3459.2
+        },
+        {
+          "tag": "NR29_TK_640_t2v_l",
+          "images": 0,
+          "text_tok": 768,
+          "image_tok": 0,
+          "tok": 768,
+          "measured_mib": 3006,
+          "refit_mib": 3344.0
+        },
+        {
+          "tag": "NR29_VF_640_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 456,
+          "tok": 840,
+          "measured_mib": 3552,
+          "refit_mib": 3556.1
+        },
+        {
+          "tag": "NR29_VF_1024_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 584,
+          "tok": 968,
+          "measured_mib": 3556,
+          "refit_mib": 3611.3
+        },
+        {
+          "tag": "NR29_VF_640_i2v_plong",
+          "images": 1,
+          "text_tok": 768,
+          "image_tok": 228,
+          "tok": 996,
+          "measured_mib": 3566,
+          "refit_mib": 3609.3
+        },
+        {
+          "tag": "NR29_VF_1376_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 1040,
+          "tok": 1424,
+          "measured_mib": 3648,
+          "refit_mib": 3812.8
+        },
+        {
+          "tag": "NR29_TK_640_t2v_x2",
+          "images": 0,
+          "text_tok": 1536,
+          "image_tok": 0,
+          "tok": 1536,
+          "measured_mib": 3554,
+          "refit_mib": 3653.8
+        },
+        {
+          "tag": "NR29_VF_1024_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 1168,
+          "tok": 1552,
+          "measured_mib": 3678,
+          "refit_mib": 3870.7
+        },
+        {
+          "tag": "NR29_VF_1920_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 2048,
+          "tok": 2432,
+          "measured_mib": 4104,
+          "refit_mib": 4284.5
+        },
+        {
+          "tag": "NR29_VF_1376_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 4104,
+          "refit_mib": 4300.0
+        },
+        {
+          "tag": "NR29_VF_1376_fl2v_248",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 4104,
+          "refit_mib": 4300.0
+        },
+        {
+          "tag": "NR29_VF_1376_fl2v_362",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 4104,
+          "refit_mib": 4300.0
+        },
+        {
+          "tag": "NR29_VF_1376_fl2v_62",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 4104,
+          "refit_mib": 4300.0
+        },
+        {
+          "tag": "NR29_TK_640_t2v_x4",
+          "images": 0,
+          "text_tok": 3072,
+          "image_tok": 0,
+          "tok": 3072,
+          "measured_mib": 4154,
+          "refit_mib": 4336.6
+        },
+        {
+          "tag": "NR29_TK_640_i2v_x4",
+          "images": 1,
+          "text_tok": 3072,
+          "image_tok": 228,
+          "tok": 3300,
+          "measured_mib": 4300,
+          "refit_mib": 4620.7
+        },
+        {
+          "tag": "NR29_VF_2560_i2v",
+          "images": 1,
+          "text_tok": 384,
+          "image_tok": 3608,
+          "tok": 3992,
+          "measured_mib": 4744,
+          "refit_mib": 5086.0
+        },
+        {
+          "tag": "NR29_VF_1920_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 4096,
+          "tok": 4480,
+          "measured_mib": 4898,
+          "refit_mib": 5354.6
+        },
+        {
+          "tag": "NR29_TK_640_t2v_x8",
+          "images": 0,
+          "text_tok": 6144,
+          "image_tok": 0,
+          "tok": 6144,
+          "measured_mib": 5844,
+          "refit_mib": 5955.1
+        },
+        {
+          "tag": "NR29_TK_640_i2v_x8",
+          "images": 1,
+          "text_tok": 6144,
+          "image_tok": 228,
+          "tok": 6372,
+          "measured_mib": 5958,
+          "refit_mib": 6264.2
+        },
+        {
+          "tag": "NR29_VF_2560_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 7216,
+          "tok": 7600,
+          "measured_mib": 7084,
+          "refit_mib": 7272.8
+        },
+        {
+          "tag": "NR29_AR_1024x768_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 1552,
+          "tok": 1936,
+          "measured_mib": 3930,
+          "refit_mib": 4047.8
+        },
+        {
+          "tag": "NR29_AR_1088x1088_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2328,
+          "tok": 2712,
+          "measured_mib": 4230,
+          "refit_mib": 4421.9
+        },
+        {
+          "tag": "NR29_AR_1088x2528_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 5388,
+          "tok": 5772,
+          "measured_mib": 6068,
+          "refit_mib": 6106.8
+        },
+        {
+          "tag": "NR29_AR_1824x768_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2752,
+          "tok": 3136,
+          "measured_mib": 4374,
+          "refit_mib": 4635.4
+        },
+        {
+          "tag": "NR29_AR_768x1376_fl2v",
+          "images": 2,
+          "text_tok": 384,
+          "image_tok": 2080,
+          "tok": 2464,
+          "measured_mib": 4104,
+          "refit_mib": 4300.0
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA",
+        "text_vision_boundary": "a1_a2_a3"
+      },
+      "fit_and_check_same_points": true,
+      "point_count": 29,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check"
+    },
+    "keyframe_vae_encode": {
+      "status": "covered_by_other_phase",
+      "covered_by": "text_vision_encode",
+      "formula": null,
+      "fit": null,
+      "measured_range": null,
+      "points": [],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "note": "In 17 of 17 runs the peak of this phase was not above the peak of the text phase just before it (the start of the phase carries the text phase over): the text phase stands in for it. If the VAE, the dtype, the release order, the number of images or the largest resolution changes, this no longer holds: measure again."
+    },
+    "step1_all_kitchen": {
+      "status": "provisional",
+      "formula": "peak = intercept + rows_coef x rows + rows2_coef x rows^2 (All Kitchen, step 1; the same coefficients as step2_n_all_kitchen)",
+      "intercept_mib": 2990.397845041092,
+      "rows_coef": 0.013806131282852657,
+      "rows2_coef": 1.6598677841767643e-08,
+      "fit": "least squares of a + b rows + c rows^2, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_raised_mib": 190,
+      "measured_range": {
+        "rows": [
+          9834,
+          401206
+        ]
+      },
+      "coverage_structural_rows": {
+        "rows": [
+          8994,
+          393606
+        ]
+      },
+      "coverage_structural_rows_source": {
+        "low": {
+          "tag": "AK_640_fl2v",
+          "rows": 9834,
+          "total_conditioning_tokens": 840,
+          "structural_rows": 8994
+        },
+        "high": {
+          "tag": "AK_2560_362",
+          "rows": 401206,
+          "total_conditioning_tokens": 7600,
+          "structural_rows": 393606
+        }
+      },
+      "coverage_structural_rows_note": "coverage (inside the measured range or not, OUTSIDE_CALIBRATION, PROVISIONAL_UNMEASURED, clamped) is judged on the structural rows of the layout (layout_rows_for_coverage = rows_estimate - total_conditioning_tokens: the video, audio and keyframe rows), against this range. Each end is the structural rows of the measurement that defined it (rows - the total_conditioning_tokens of that run); measured_range keeps the original full rows as provenance. The formulas (VRAM, attention, step) are evaluated at the real rows.",
+      "points": [
+        {
+          "tag": "AK_640_fl2v",
+          "rows": 9834,
+          "measured_mib": 3118
+        },
+        {
+          "tag": "AK_1024_fl2v",
+          "rows": 24430,
+          "measured_mib": 3092
+        },
+        {
+          "tag": "AK_1376_i2v",
+          "rows": 41054,
+          "measured_mib": 3361
+        },
+        {
+          "tag": "AK_1376_fl2v",
+          "rows": 43126,
+          "measured_mib": 3401
+        },
+        {
+          "tag": "AK_1920_fl2v",
+          "rows": 84454,
+          "measured_mib": 4142
+        },
+        {
+          "tag": "AK_2560_i2v",
+          "rows": 141206,
+          "measured_mib": 4908
+        },
+        {
+          "tag": "AK_2560_fl2v",
+          "rows": 148414,
+          "measured_mib": 5098
+        },
+        {
+          "tag": "AK_2560_192",
+          "rows": 220640,
+          "measured_mib": 6768
+        },
+        {
+          "tag": "AK_2560_260",
+          "rows": 292866,
+          "measured_mib": 8294
+        },
+        {
+          "tag": "AK_2560_362",
+          "rows": 401206,
+          "measured_mib": 10981
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "fit_and_check_same_points": true,
+      "point_count": 10,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check",
+      "margin_min_mib": 9.773,
+      "margin_max_mib": 362.87,
+      "route": "all_kitchen",
+      "phase": "step1",
+      "shared_with": "step2_n_all_kitchen",
+      "fit_points_key": "step1_all_kitchen + step2_n_all_kitchen",
+      "fit_point_count": 15,
+      "fit_note": "ONE quadratic is shared by the step 1 and the step 2..N of All Kitchen, fitted on the 10 step-1 points and the 5 step-2 points together (15 points; the 3 AK runs are in both lists: their step 1 and step 2 peaks are equal). A line fitted on the 10 step-1 points alone covers the 5 step-2 points by +7..+209 MiB, and one fitted on the 5 step-2 points alone leaves a point with 0.0 room, so the shared fit is the one adopted. The 7 AK_* points (to 148,414 rows) are the step-1 peaks after the self test; the 1376 AKF / P12 runs have a step-1 peak of 4,250 MiB that includes a self test and is not used (their step-2 peak, 3,401 MiB, is)."
+    },
+    "step2_n_all_kitchen": {
+      "status": "provisional",
+      "formula": "peak = intercept + rows_coef x rows + rows2_coef x rows^2 (All Kitchen, step 2 onward; the same coefficients as step1_all_kitchen)",
+      "intercept_mib": 2990.397845041092,
+      "rows_coef": 0.013806131282852657,
+      "rows2_coef": 1.6598677841767643e-08,
+      "fit": "least squares of a + b rows + c rows^2, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_raised_mib": 190,
+      "measured_range": {
+        "rows": [
+          43126,
+          401206
+        ]
+      },
+      "coverage_structural_rows": {
+        "rows": [
+          40662,
+          393606
+        ]
+      },
+      "coverage_structural_rows_source": {
+        "low": {
+          "tag": "AKF_1376_fl2v",
+          "rows": 43126,
+          "total_conditioning_tokens": 2464,
+          "structural_rows": 40662
+        },
+        "high": {
+          "tag": "AK_2560_362",
+          "rows": 401206,
+          "total_conditioning_tokens": 7600,
+          "structural_rows": 393606
+        }
+      },
+      "coverage_structural_rows_note": "coverage (inside the measured range or not, OUTSIDE_CALIBRATION, PROVISIONAL_UNMEASURED, clamped) is judged on the structural rows of the layout (layout_rows_for_coverage = rows_estimate - total_conditioning_tokens: the video, audio and keyframe rows), against this range. Each end is the structural rows of the measurement that defined it (rows - the total_conditioning_tokens of that run); measured_range keeps the original full rows as provenance. The formulas (VRAM, attention, step) are evaluated at the real rows.",
+      "points": [
+        {
+          "tag": "AKF_1376_fl2v",
+          "rows": 43126,
+          "measured_mib": 3401
+        },
+        {
+          "tag": "P12_1376_fl2v_ak",
+          "rows": 43126,
+          "measured_mib": 3401
+        },
+        {
+          "tag": "AK_2560_192",
+          "rows": 220640,
+          "measured_mib": 6768
+        },
+        {
+          "tag": "AK_2560_260",
+          "rows": 292866,
+          "measured_mib": 8294
+        },
+        {
+          "tag": "AK_2560_362",
+          "rows": 401206,
+          "measured_mib": 10981
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "fit_and_check_same_points": true,
+      "point_count": 5,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check",
+      "margin_min_mib": 76.64,
+      "margin_max_mib": 220.328,
+      "route": "all_kitchen",
+      "phase": "step2_n",
+      "shared_with": "step1_all_kitchen",
+      "fit_points_key": "step1_all_kitchen + step2_n_all_kitchen",
+      "fit_point_count": 15,
+      "fit_note": "the coefficients of step1_all_kitchen (see there). Measured step 2 onward of All Kitchen: 1376 fl2v (2 runs) and 192 / 260 / 362f; no smaller size has an All Kitchen step 2 measurement (smaller AK_* calibration runs stopped after step 1). Below 43,126 rows the line is evaluated at 43,126 (PROVISIONAL_CLAMPED)."
+    },
+    "final_layer_self_test": {
+      "status": "provisional",
+      "formula": "peak = S1_upper(rows) + sum of need(s) over s in [video_rows, 9768, 28248, 110424], each counted only when it is larger than every earlier one;  need = test_bytes + rows x 96 x 4 + 64 MiB (final_layer_self_test section);  S1_upper(rows) = start_upper.intercept_mib + start_upper.rows_coef x rows",
+      "start_upper": {
+        "intercept_mib": 1178.2,
+        "rows_coef": 0.006665,
+        "note": "the upper line of the process use at the start of step 1 (VC 15 runs + VF 17 runs = 32 points), intercept raised by 380 MiB"
+      },
+      "test_rows_after_request": [
+        9768,
+        28248,
+        110424
+      ],
+      "fit": "least squares, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_note": "2026-11-19: the pinned self test runs the size of the request and then SELF_TEST_ROWS, each cache adding to the one before, from a process that already holds its step-1 start use; 22 runs (VC 15 + AK 7) are all under the line, by 266..897 MiB. The runtime judgement of the self test (use at the time + need, sizes that do not fit are skipped) is unchanged: the plan assumes every size runs.",
+      "measured_range": {
+        "rows": [
+          9386,
+          401206
+        ],
+        "video_rows": [
+          0,
+          401206
+        ]
+      },
+      "coverage_structural_rows": {
+        "rows": [
+          8774,
+          393606
+        ],
+        "video_rows": [
+          0,
+          401206
+        ]
+      },
+      "coverage_structural_rows_source": {
+        "low": {
+          "tag": "VC_640_i2v",
+          "rows": 9386,
+          "total_conditioning_tokens": 612,
+          "structural_rows": 8774
+        },
+        "high": {
+          "tag": "2560_fl2v_hg8",
+          "rows": 401206,
+          "total_conditioning_tokens": 7600,
+          "structural_rows": 393606
+        }
+      },
+      "coverage_structural_rows_note": "coverage (inside the measured range or not, OUTSIDE_CALIBRATION, PROVISIONAL_UNMEASURED, clamped) is judged on the structural rows of the layout (layout_rows_for_coverage = rows_estimate - total_conditioning_tokens: the video, audio and keyframe rows), against this range. Each end is the structural rows of the measurement that defined it (rows - the total_conditioning_tokens of that run); measured_range keeps the original full rows as provenance. The formulas (VRAM, attention, step) are evaluated at the real rows.",
+      "points": [
+        {
+          "tag": "VC_640_i2v",
+          "rows": 9386,
+          "video_rows": 8140,
+          "measured_mib": 4074
+        },
+        {
+          "tag": "VC_640_last",
+          "rows": 9386,
+          "video_rows": 8140,
+          "measured_mib": 4074
+        },
+        {
+          "tag": "VC_640_fl2v",
+          "rows": 9834,
+          "video_rows": 8140,
+          "measured_mib": 4120
+        },
+        {
+          "tag": "VC_1024_i2v",
+          "rows": 23270,
+          "video_rows": 21312,
+          "measured_mib": 4214
+        },
+        {
+          "tag": "VC_1024_last",
+          "rows": 23270,
+          "video_rows": 21312,
+          "measured_mib": 4214
+        },
+        {
+          "tag": "VC_1024_fl2v",
+          "rows": 24430,
+          "video_rows": 21312,
+          "measured_mib": 4306
+        },
+        {
+          "tag": "VC_1376_i2v",
+          "rows": 41054,
+          "video_rows": 38184,
+          "measured_mib": 4072
+        },
+        {
+          "tag": "VC_1376_last",
+          "rows": 41054,
+          "video_rows": 38184,
+          "measured_mib": 4072
+        },
+        {
+          "tag": "VC_1376_fl2v",
+          "rows": 43126,
+          "video_rows": 38184,
+          "measured_mib": 4250
+        },
+        {
+          "tag": "VC_1920_i2v",
+          "rows": 80366,
+          "video_rows": 75480,
+          "measured_mib": 5034
+        },
+        {
+          "tag": "VC_1920_last",
+          "rows": 80366,
+          "video_rows": 75480,
+          "measured_mib": 5034
+        },
+        {
+          "tag": "VC_1920_fl2v",
+          "rows": 84454,
+          "video_rows": 75480,
+          "measured_mib": 5380
+        },
+        {
+          "tag": "VC_2560_i2v",
+          "rows": 141206,
+          "video_rows": 133200,
+          "measured_mib": 4292
+        },
+        {
+          "tag": "VC_2560_last",
+          "rows": 141206,
+          "video_rows": 133200,
+          "measured_mib": 4292
+        },
+        {
+          "tag": "VC_2560_fl2v",
+          "rows": 148414,
+          "video_rows": 133200,
+          "measured_mib": 4894
+        },
+        {
+          "tag": "AK_640_fl2v",
+          "rows": 9834,
+          "video_rows": 8140,
+          "measured_mib": 4120
+        },
+        {
+          "tag": "AK_1024_fl2v",
+          "rows": 24430,
+          "video_rows": 21312,
+          "measured_mib": 4306
+        },
+        {
+          "tag": "AK_1376_i2v",
+          "rows": 41054,
+          "video_rows": 38184,
+          "measured_mib": 4072
+        },
+        {
+          "tag": "AK_1376_fl2v",
+          "rows": 43126,
+          "video_rows": 38184,
+          "measured_mib": 4250
+        },
+        {
+          "tag": "AK_1920_fl2v",
+          "rows": 84454,
+          "video_rows": 75480,
+          "measured_mib": 5380
+        },
+        {
+          "tag": "AK_2560_i2v",
+          "rows": 141206,
+          "video_rows": 133200,
+          "measured_mib": 4292
+        },
+        {
+          "tag": "AK_2560_fl2v",
+          "rows": 148414,
+          "video_rows": 133200,
+          "measured_mib": 4894
+        },
+        {
+          "tag": "2560_fl2v_hg8",
+          "rows": 401206,
+          "video_rows": null,
+          "measured_mib": 10950
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "range_note": "Measured up to 401,206 video_rows (HG8, 2K 362f first+last: measured 10,950 MiB); the formula is unchanged and every point is at or below it",
+      "fit_and_check_same_points": true,
+      "point_count": 23,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check"
+    },
+    "video_decode_save": {
+      "status": "provisional",
+      "formula": "peak = intercept + mp_coef x MP + frame_coef x MP x max(0, frames - frame_knee),  MP = width x height / 1e6 (frames: the real frame count, 17k + 5)",
+      "intercept_mib": 3313.9,
+      "mp_coef": 602.06,
+      "fit": "least squares, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_raised_mib": 160,
+      "measured_range": {
+        "MP": [
+          0.22528,
+          3.6864
+        ],
+        "frames": [
+          73,
+          362
+        ]
+      },
+      "points": [
+        {
+          "tag": "VF_640_i2v",
+          "MP": 0.22528,
+          "measured_mib": 3334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_640_fl2v",
+          "MP": 0.22528,
+          "measured_mib": 3334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_640_t2v",
+          "MP": 0.22528,
+          "measured_mib": 3334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_640_i2v_pshort",
+          "MP": 0.22528,
+          "measured_mib": 3334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_640_i2v_plong",
+          "MP": 0.22528,
+          "measured_mib": 3334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1024_i2v",
+          "MP": 0.589824,
+          "measured_mib": 3560,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1024_fl2v",
+          "MP": 0.589824,
+          "measured_mib": 3560,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1376_i2v",
+          "MP": 1.056768,
+          "measured_mib": 3738,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1376_fl2v",
+          "MP": 1.056768,
+          "measured_mib": 3738,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1376_t2v",
+          "MP": 1.056768,
+          "measured_mib": 3738,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1920_i2v",
+          "MP": 2.08896,
+          "measured_mib": 4334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1920_fl2v",
+          "MP": 2.08896,
+          "measured_mib": 4334,
+          "frames": 124
+        },
+        {
+          "tag": "VF_2560_i2v",
+          "MP": 3.6864,
+          "measured_mib": 5448,
+          "frames": 124
+        },
+        {
+          "tag": "VF_2560_fl2v",
+          "MP": 3.6864,
+          "measured_mib": 5448,
+          "frames": 124
+        },
+        {
+          "tag": "VF_1376_fl2v_62",
+          "MP": 1.056768,
+          "measured_mib": 3722,
+          "frames": 73
+        },
+        {
+          "tag": "VF_1376_fl2v_248",
+          "MP": 1.056768,
+          "measured_mib": 3734,
+          "frames": 260
+        },
+        {
+          "tag": "VF_1376_fl2v_362",
+          "MP": 1.056768,
+          "measured_mib": 3752,
+          "frames": 362
+        },
+        {
+          "tag": "2560_fl2v_hg8",
+          "MP": 3.6864,
+          "frames": 362,
+          "measured_mib": 5684
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "fit_and_check_same_points": true,
+      "point_count": 18,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check",
+      "applies_to": "H3StreamDecodeSave only (a graph without it, or another decode, is OUTSIDE_PHASE_CALIBRATION)",
+      "frame_coef": 0.3,
+      "frame_knee": 124,
+      "frame_note": "the frame term is a straight line between the 124f and the 362f of 2K (2 points, linear by assumption, not measured in between); the 2K 362f video phase starts from the 4,248 MiB that remain after the denoise (cause not confirmed) and peaked at 5,684 MiB (HG8). The 1376 runs of 73 / 260 / 362f (+0..+18 MiB) are far below the term.",
+      "status_note": "frames are measured for 73..362 only; above 362 the phase is OUTSIDE_PHASE_CALIBRATION",
+      "fit_note": "the base line (3,233.9 + 602.06 MP) is the prior baseline line; the frame term is added so that 2K 362f (5,684 MiB, 5,716 predicted) is covered; all 18 points are at or below the line",
+      "intercept_added_mib": 80,
+      "intercept_note": "2026-11-21: intercept raised by 80 MiB (3,233.9 -> 3,313.9) after follow-up runs measured 5,511.8 MiB at 2560x1440 124f (T2V / I2V, 58.6 MiB above the prior line). All 18 calibration points and follow-up checks (2K 124f 5,511.8; 1376x768 124f 3,737.8) are at or below this upper bound."
+    },
+    "audio_decode": {
+      "status": "provisional",
+      "formula": "peak = intercept + frames_coef x frames (the real frame count: 17k + 5)",
+      "intercept_mib": 702.4,
+      "frames_coef": 1.3044,
+      "fit": "least squares, intercept raised to the largest positive residual, rounded up to 10 MiB",
+      "fit_raised_mib": 20,
+      "measured_range": {
+        "frames": [
+          73,
+          362
+        ]
+      },
+      "points": [
+        {
+          "tag": "VF_640_i2v",
+          "frames": 124,
+          "measured_mib": 840
+        },
+        {
+          "tag": "VF_640_fl2v",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_640_t2v",
+          "frames": 124,
+          "measured_mib": 840
+        },
+        {
+          "tag": "VF_640_i2v_pshort",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_640_i2v_plong",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_1024_i2v",
+          "frames": 124,
+          "measured_mib": 840
+        },
+        {
+          "tag": "VF_1024_fl2v",
+          "frames": 124,
+          "measured_mib": 840
+        },
+        {
+          "tag": "VF_1376_i2v",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_1376_fl2v",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_1376_t2v",
+          "frames": 124,
+          "measured_mib": 840
+        },
+        {
+          "tag": "VF_1920_i2v",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_1920_fl2v",
+          "frames": 124,
+          "measured_mib": 850
+        },
+        {
+          "tag": "VF_2560_i2v",
+          "frames": 124,
+          "measured_mib": 834
+        },
+        {
+          "tag": "VF_2560_fl2v",
+          "frames": 124,
+          "measured_mib": 834
+        },
+        {
+          "tag": "VF_1376_fl2v_62",
+          "frames": 73,
+          "measured_mib": 772
+        },
+        {
+          "tag": "VF_1376_fl2v_248",
+          "frames": 260,
+          "measured_mib": 1038
+        },
+        {
+          "tag": "VF_1376_fl2v_362",
+          "frames": 362,
+          "measured_mib": 1144
+        }
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER, 16,376 MiB, WDDM",
+        "driver": "617.42",
+        "pytorch": "2.14.0+cu130",
+        "comfyui": "0.42.1",
+        "upstream": "H3-Optimizations 0.2.46 / c6bc3cf",
+        "workflow": "FL2VA"
+      },
+      "fit_note": "refitted on the real frame counts (requested 62 -> actual 73, requested 248 -> actual 260: the 62 / 248 in the run names are the REQUESTED values; audio calibration range 73-362); 17 points, frames 73-362, room +3.6..+30.6 MiB",
+      "note": "never the peak of the whole workflow (1.2 GB or less in every run)",
+      "fit_and_check_same_points": true,
+      "point_count": 17,
+      "point_count_note": "the number of points includes duplicates (the same shape measured in several runs); the line was fitted and checked on the same points, so this is an envelope of them and not an independent check",
+      "order_rule": {
+        "calibrated_order": "the denoise release (H3StrictDenoisePhaseRelease), then VAEDecodeAudio (optionally through one H3StrictAudioVAEPhaseRelease), then H3StreamDecodeSave: the order of the calibration runs",
+        "audio_value_when_calibrated": "max(video_decode_save, audio line)",
+        "audio_value_otherwise": "OUTSIDE_PHASE_CALIBRATION (the audio line is shown as a reference only)",
+        "basis": "audio runs BEFORE the video decode in every calibration run (events: node 26, 15, 27, 17), and both start from the same held state. The video increment (3,050 MiB or more) is larger than the audio increment (862 MiB or less); in all 23 runs audio <= video. The audio line alone does not hold the 2K 362f carry-over (4,248 MiB at the start of both): it is 3,073 MiB under."
+      }
+    }
+  },
+  "phase_model_keys": {
+    "note": "the phase_models key of the formula each route uses for the phases whose line depends on the route. The other route's key is never used. The planner records the key in the phase detail (formula_id).",
+    "all_kitchen": {
+      "step1": "step1_all_kitchen",
+      "step2_n": "step2_n_all_kitchen"
+    }
+  }
+}

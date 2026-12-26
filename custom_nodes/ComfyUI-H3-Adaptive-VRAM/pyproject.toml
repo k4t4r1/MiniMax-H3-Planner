@@ -1,0 +1,13 @@
+[project]
+name = 'comfyui-h3-adaptive-vram'
+version = '1.0.0'
+authors = [{ name = 'katari' }]
+license = 'GPL-3.0-or-later'
+license-files = ['LICENSE']
+description = 'Phase release and Qwen VBAR W2 nodes for MiniMax H3 under ComfyUI DynamicVRAM'
+requires-python = '>=3.10'
+dependencies = []
+
+[tool.comfy]
+DisplayName = 'H3 Adaptive VRAM'
+requires-comfyui = '>=0.42.1'

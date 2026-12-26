@@ -1,0 +1,3298 @@
+{
+  "id": "0f0d41c9-354e-4aa3-98cc-7512c17679f5",
+  "revision": 1,
+  "last_node_id": 6662,
+  "last_link_id": 86,
+  "nodes": [
+    {
+      "id": 7,
+      "type": "RandomNoise",
+      "pos": [
+        490,
+        924
+      ],
+      "size": [
+        540,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "title": "シード",
+      "widgets_values": [
+        0,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 0,
+        "control_after_generate": "randomize"
+      },
+      "color": "#433b59",
+      "bgcolor": "#272435"
+    },
+    {
+      "id": 17,
+      "type": "H3StreamDecodeSave",
+      "pos": [
+        1770,
+        70
+      ],
+      "size": [
+        620,
+        676
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3StreamDecodeSave"
+      },
+      "inputs": [
+        {
+          "label": "映像",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 85
+        },
+        {
+          "label": "動画 VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 60
+        },
+        {
+          "label": "音声",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "label": "保存レポート",
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "動画プレビュー ・ 保存",
+      "widgets_values": [
+        24,
+        "h3_kitchen_spectrum_on",
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "filename_prefix": "h3_kitchen_spectrum_on",
+        "release_host_buffers": true,
+        "h3_output_controls": ""
+      },
+      "color": "#25423f",
+      "bgcolor": "#182d2b"
+    },
+    {
+      "id": 50,
+      "type": "H3FrameInput",
+      "pos": [
+        60,
+        70
+      ],
+      "size": [
+        350,
+        298
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3FrameInput"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "先頭画像（任意）",
+      "widgets_values": [
+        "(なし)",
+        true,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "(なし)",
+        "use_image": true,
+        "upload": "image"
+      },
+      "color": "#25423f",
+      "bgcolor": "#182d2b"
+    },
+    {
+      "id": 55,
+      "type": "H3FrameInput",
+      "pos": [
+        60,
+        446
+      ],
+      "size": [
+        350,
+        298
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3FrameInput"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "末尾画像（任意）",
+      "widgets_values": [
+        "(なし)",
+        true,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "(なし)",
+        "use_image": true,
+        "upload": "image"
+      },
+      "color": "#25423f",
+      "bgcolor": "#182d2b"
+    },
+    {
+      "id": 56,
+      "type": "H3SamplingPlanner",
+      "pos": [
+        490,
+        70
+      ],
+      "size": [
+        540,
+        662
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3SamplingPlanner"
+      },
+      "inputs": [
+        {
+          "label": "先頭画像",
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "label": "末尾画像",
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "label": "音声ガイド（任意）",
+          "name": "audio_guide",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "label": "幅",
+          "name": "WIDTH",
+          "type": "INT",
+          "links": [
+            71
+          ]
+        },
+        {
+          "label": "高さ",
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": [
+            72
+          ]
+        },
+        {
+          "label": "フレーム数",
+          "name": "FRAMES",
+          "type": "INT",
+          "links": [
+            73
+          ]
+        },
+        {
+          "label": "先頭画像",
+          "name": "FIRST_FRAME",
+          "type": "IMAGE",
+          "links": [
+            74
+          ]
+        },
+        {
+          "label": "末尾画像",
+          "name": "LAST_FRAME",
+          "type": "IMAGE",
+          "links": [
+            75
+          ]
+        },
+        {
+          "label": "実行プラン",
+          "name": "EXECUTION_PLAN",
+          "type": "H3_VRAM_PLAN",
+          "links": [
+            77
+          ]
+        },
+        {
+          "label": "判定レポート",
+          "name": "PLAN_REPORT",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        },
+        {
+          "label": "ステップ数",
+          "name": "STEPS",
+          "type": "INT",
+          "links": [
+            78
+          ]
+        },
+        {
+          "label": "音声ガイド",
+          "name": "AUDIO_GUIDE",
+          "type": "H3_AUDIO_GUIDE",
+          "links": [
+            83
+          ]
+        },
+        {
+          "label": "Spectrum 高速化",
+          "name": "SPECTRUM_ENABLED",
+          "type": "BOOLEAN",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "生成設定 ・ VRAM プランナー",
+      "widgets_values": [
+        "16:9",
+        1,
+        false,
+        124,
+        "Kitchen",
+        true,
+        2048,
+        false,
+        false,
+        "res_multistep",
+        20,
+        0,
+        true,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "16:9",
+        "resolution_scale": 1,
+        "portrait_mode": false,
+        "frames": 124,
+        "backend": "Kitchen",
+        "spectrum_enabled": true,
+        "user_headroom_mib": 2048,
+        "allow_uncalibrated": false,
+        "allow_without_live_check": false,
+        "normal_sampler": "res_multistep",
+        "normal_steps": 20,
+        "audio_guide_frame_idx": 0,
+        "use_user_headroom": true,
+        "vram_plan_status": "",
+        "h3_plan_controls": ""
+      },
+      "color": "#2f6b3a",
+      "bgcolor": "#1e3a24"
+    },
+    {
+      "id": 57,
+      "type": "H3PlanReportView",
+      "pos": [
+        1770,
+        870
+      ],
+      "size": [
+        620,
+        438
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3PlanReportView"
+      },
+      "inputs": [
+        {
+          "label": "判定レポート",
+          "name": "report",
+          "type": "STRING",
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "title": "判定レポート",
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#263e53",
+      "bgcolor": "#1c2a38"
+    },
+    {
+      "id": 61,
+      "type": "H3AudioGuideInput",
+      "pos": [
+        60,
+        822
+      ],
+      "size": [
+        350,
+        246
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3AudioGuideInput"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "音声ガイド（任意）",
+      "widgets_values": [
+        "(なし)",
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "audio": "(なし)",
+        "use_audio": true,
+        "upload": ""
+      },
+      "color": "#25423f",
+      "bgcolor": "#182d2b"
+    },
+    {
+      "id": 63,
+      "type": "H3AdditionalLoRAStack",
+      "pos": [
+        1130,
+        748
+      ],
+      "size": [
+        532,
+        560
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3AdditionalLoRAStack",
+        "h3_role": "additional_lora"
+      },
+      "inputs": [
+        {
+          "label": "モデル",
+          "name": "model",
+          "type": "MODEL",
+          "link": 58
+        }
+      ],
+      "outputs": [
+        {
+          "label": "モデル",
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            76
+          ]
+        },
+        {
+          "label": "適用情報",
+          "name": "diagnostics_json",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "追加 LoRA（任意・上から順に適用）",
+      "widgets_values": [
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1,
+        "(なし)",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_01": "(なし)",
+        "strength_01": 1,
+        "lora_02": "(なし)",
+        "strength_02": 1,
+        "lora_03": "(なし)",
+        "strength_03": 1,
+        "lora_04": "(なし)",
+        "strength_04": 1,
+        "lora_05": "(なし)",
+        "strength_05": 1,
+        "lora_06": "(なし)",
+        "strength_06": 1,
+        "lora_07": "(なし)",
+        "strength_07": 1,
+        "lora_08": "(なし)",
+        "strength_08": 1,
+        "lora_09": "(なし)",
+        "strength_09": 1,
+        "lora_10": "(なし)",
+        "strength_10": 1
+      },
+      "color": "#263e53",
+      "bgcolor": "#1c2a38"
+    },
+    {
+      "id": 6661,
+      "type": "7f55c5eb-a659-4b5f-9638-47e634007ebc",
+      "pos": [
+        490,
+        1096
+      ],
+      "size": [
+        540,
+        212
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "h3_role": "models",
+        "previewExposures": []
+      },
+      "inputs": [
+        {
+          "label": "動画モデル",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "label": "テキストエンコーダ",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "label": "動画 VAE",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        },
+        {
+          "label": "音声 VAE",
+          "name": "vae_name_644",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name_644"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "モデル",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            58
+          ]
+        },
+        {
+          "label": "テキストエンコーダ",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            82
+          ]
+        },
+        {
+          "label": "動画 VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            60,
+            70
+          ]
+        },
+        {
+          "label": "音声 VAE",
+          "name": "VAE_1",
+          "type": "VAE",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "title": "モデル選択",
+      "widgets_values": [
+        "MiniMax-H3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "MiniMax-H3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors",
+        "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "unet_name": "MiniMax-H3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "clip_name": "MiniMax-H3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "vae_name": "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors",
+        "vae_name_644": "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "color": "#263e53",
+      "bgcolor": "#1c2a38"
+    },
+    {
+      "id": 6662,
+      "type": "e7418724-4426-489b-8b1c-cf07c2f9dec9",
+      "pos": [
+        1130,
+        70
+      ],
+      "size": [
+        532,
+        606
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "h3_role": "generation",
+        "previewExposures": []
+      },
+      "inputs": [
+        {
+          "label": "先頭画像",
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 74
+        },
+        {
+          "label": "末尾画像",
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 75
+        },
+        {
+          "label": "実行プラン",
+          "name": "vram_plan",
+          "type": "H3_VRAM_PLAN",
+          "link": 77
+        },
+        {
+          "label": "音声ガイド",
+          "name": "audio_guide",
+          "shape": 7,
+          "type": "H3_AUDIO_GUIDE",
+          "link": 83
+        },
+        {
+          "label": "ノイズ",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 79
+        },
+        {
+          "label": "モデル",
+          "name": "model",
+          "type": "MODEL",
+          "link": 76
+        },
+        {
+          "label": "テキストエンコーダ",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 82
+        },
+        {
+          "label": "動画 VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 70
+        },
+        {
+          "label": "音声 VAE",
+          "name": "vae_1",
+          "type": "VAE",
+          "link": 80
+        },
+        {
+          "label": "幅",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 71
+        },
+        {
+          "label": "高さ",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 72
+        },
+        {
+          "label": "フレーム数",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 73
+        },
+        {
+          "label": "ステップ数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 78
+        },
+        {
+          "label": "Spectrum 高速化",
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": 81
+        },
+        {
+          "label": "プロンプト",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "映像",
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            85
+          ]
+        },
+        {
+          "label": "音声",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "title": "プロンプト",
+      "widgets_values": [
+        864,
+        480,
+        124,
+        20,
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "width": 864,
+        "height": 480,
+        "length": 124,
+        "steps": 20,
+        "enabled": true,
+        "prompt": ""
+      },
+      "color": "#433b59",
+      "bgcolor": "#272435"
+    }
+  ],
+  "links": [
+    [
+      7,
+      56,
+      6,
+      57,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      50,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      55,
+      0,
+      56,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      61,
+      0,
+      56,
+      2,
+      "AUDIO"
+    ],
+    [
+      58,
+      6661,
+      0,
+      63,
+      0,
+      "MODEL"
+    ],
+    [
+      60,
+      6661,
+      2,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      84,
+      6662,
+      1,
+      17,
+      2,
+      "AUDIO"
+    ],
+    [
+      85,
+      6662,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      70,
+      6661,
+      2,
+      6662,
+      7,
+      "VAE"
+    ],
+    [
+      74,
+      56,
+      3,
+      6662,
+      0,
+      "IMAGE"
+    ],
+    [
+      75,
+      56,
+      4,
+      6662,
+      1,
+      "IMAGE"
+    ],
+    [
+      76,
+      63,
+      0,
+      6662,
+      5,
+      "MODEL"
+    ],
+    [
+      77,
+      56,
+      5,
+      6662,
+      2,
+      "H3_VRAM_PLAN"
+    ],
+    [
+      79,
+      7,
+      0,
+      6662,
+      4,
+      "NOISE"
+    ],
+    [
+      80,
+      6661,
+      3,
+      6662,
+      8,
+      "VAE"
+    ],
+    [
+      82,
+      6661,
+      1,
+      6662,
+      6,
+      "CLIP"
+    ],
+    [
+      83,
+      56,
+      8,
+      6662,
+      3,
+      "H3_AUDIO_GUIDE"
+    ],
+    [
+      71,
+      56,
+      0,
+      6662,
+      9,
+      "INT"
+    ],
+    [
+      72,
+      56,
+      1,
+      6662,
+      10,
+      "INT"
+    ],
+    [
+      73,
+      56,
+      2,
+      6662,
+      11,
+      "INT"
+    ],
+    [
+      78,
+      56,
+      7,
+      6662,
+      12,
+      "INT"
+    ],
+    [
+      81,
+      56,
+      9,
+      6662,
+      13,
+      "BOOLEAN"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "7f55c5eb-a659-4b5f-9638-47e634007ebc",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 6662,
+          "lastLinkId": 86,
+          "lastRerouteId": 0
+        },
+        "revision": 1,
+        "config": {},
+        "name": "モデル選択",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -108,
+            1602,
+            128,
+            100
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            410,
+            1588,
+            128,
+            128
+          ]
+        },
+        "inputs": [
+          {
+            "id": "faf9ff0d-1f85-4f10-b344-f5b17cc6dc7d",
+            "name": "unet_name",
+            "type": "COMBO",
+            "linkIds": [
+              66
+            ],
+            "label": "動画モデル",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "8a8f5020-b245-4f6b-bfaf-408f2d736f95",
+            "name": "clip_name",
+            "type": "COMBO",
+            "linkIds": [
+              67
+            ],
+            "label": "テキストエンコーダ",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2c994419-a056-43a2-8d35-932b6ed348d3",
+            "name": "vae_name",
+            "type": "COMBO",
+            "linkIds": [
+              68
+            ],
+            "label": "動画 VAE",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "abe97ebf-26d8-461f-883a-40bd3d42e6ae",
+            "name": "vae_name_644",
+            "type": "COMBO",
+            "linkIds": [
+              69
+            ],
+            "label": "音声 VAE",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "95e3df87-563b-40a0-bdd9-b97561e8040a",
+            "name": "MODEL",
+            "type": "MODEL",
+            "linkIds": [
+              8
+            ],
+            "localized_name": "モデル",
+            "label": "モデル",
+            "pos": [
+              24,
+              24
+            ]
+          },
+          {
+            "id": "bb4fd09b-a4a2-4abe-b3d8-e0e5885e88b4",
+            "name": "CLIP",
+            "type": "CLIP",
+            "linkIds": [
+              48
+            ],
+            "localized_name": "CLIP",
+            "label": "テキストエンコーダ",
+            "pos": [
+              24,
+              44
+            ]
+          },
+          {
+            "id": "7fce0f57-4b19-49ff-8480-572341cc0c23",
+            "name": "VAE",
+            "type": "VAE",
+            "linkIds": [
+              2
+            ],
+            "localized_name": "VAE",
+            "label": "動画 VAE",
+            "pos": [
+              24,
+              64
+            ]
+          },
+          {
+            "id": "0d2155c0-d555-44ff-8c02-5afbf35b6e8f",
+            "name": "VAE_1",
+            "type": "VAE",
+            "linkIds": [
+              28
+            ],
+            "localized_name": "VAE_1",
+            "label": "音声 VAE",
+            "pos": [
+              24,
+              84
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 641,
+            "type": "H3RuntimeModelLoader",
+            "pos": [
+              80,
+              1380
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3RuntimeModelLoader"
+            },
+            "inputs": [
+              {
+                "label": "動画モデル",
+                "localized_name": "unet_name",
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 66
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "title": "H3RuntimeModelLoader",
+            "widgets_values": [
+              "MiniMax-H3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "MiniMax-H3\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 642,
+            "type": "H3RuntimeTextEncoderLoader",
+            "pos": [
+              80,
+              1552
+            ],
+            "size": [
+              270,
+              106
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3RuntimeTextEncoderLoader"
+            },
+            "inputs": [
+              {
+                "label": "テキストエンコーダ",
+                "localized_name": "clip_name",
+                "name": "clip_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "clip_name"
+                },
+                "link": 67
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  48
+                ]
+              }
+            ],
+            "title": "H3RuntimeTextEncoderLoader",
+            "widgets_values": [
+              "MiniMax-H3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "MiniMax-H3\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 643,
+            "type": "H3RuntimeVideoVAELoader",
+            "pos": [
+              80,
+              1748
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3RuntimeVideoVAELoader"
+            },
+            "inputs": [
+              {
+                "label": "動画 VAE",
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 68
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "H3RuntimeVideoVAELoader",
+            "widgets_values": [
+              "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "MiniMax-H3\\minimax_h3_video_vae_int8_convrot.safetensors"
+            }
+          },
+          {
+            "id": 644,
+            "type": "H3RuntimeAudioVAELoader",
+            "pos": [
+              80,
+              1896
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3RuntimeAudioVAELoader"
+            },
+            "inputs": [
+              {
+                "label": "音声 VAE",
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 69
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "title": "H3RuntimeAudioVAELoader",
+            "widgets_values": [
+              "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "MiniMax-H3\\minimax_h3_audio_vae_fp32.safetensors"
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 8,
+            "origin_id": 641,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 48,
+            "origin_id": 642,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "CLIP"
+          },
+          {
+            "id": 2,
+            "origin_id": 643,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "VAE"
+          },
+          {
+            "id": 28,
+            "origin_id": 644,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "VAE"
+          },
+          {
+            "id": 66,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 641,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 67,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 642,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 68,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 643,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 69,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 644,
+            "target_slot": 0,
+            "type": "COMBO"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "e7418724-4426-489b-8b1c-cf07c2f9dec9",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 6662,
+          "lastLinkId": 86,
+          "lastRerouteId": 0
+        },
+        "revision": 1,
+        "config": {},
+        "name": "プロンプト",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            498,
+            714,
+            132,
+            328
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            7460.113476562498,
+            834,
+            128,
+            88
+          ]
+        },
+        "inputs": [
+          {
+            "id": "ec4b31a2-89e3-4b0b-ba95-31e77111f16e",
+            "name": "first_frame",
+            "type": "IMAGE",
+            "linkIds": [
+              11
+            ],
+            "localized_name": "最初のフレーム",
+            "label": "先頭画像",
+            "shape": 7,
+            "pos": [
+              51,
+              104
+            ]
+          },
+          {
+            "id": "561076e8-416b-41b4-a41b-ecaa7c0e4ac6",
+            "name": "last_frame",
+            "type": "IMAGE",
+            "linkIds": [
+              12
+            ],
+            "localized_name": "最後のフレーム",
+            "label": "末尾画像",
+            "shape": 7,
+            "pos": [
+              51,
+              124
+            ]
+          },
+          {
+            "id": "6ad46815-3bf5-44d7-b043-fd053bfacc5c",
+            "name": "vram_plan",
+            "type": "H3_VRAM_PLAN",
+            "linkIds": [
+              17,
+              46,
+              50
+            ],
+            "localized_name": "vram_plan",
+            "label": "実行プラン",
+            "pos": [
+              51,
+              164
+            ]
+          },
+          {
+            "id": "23177943-81f2-4f49-acc1-b25f979d5206",
+            "name": "audio_guide",
+            "type": "H3_AUDIO_GUIDE",
+            "linkIds": [
+              54
+            ],
+            "localized_name": "audio_guide",
+            "label": "音声ガイド",
+            "shape": 7,
+            "pos": [
+              51,
+              284
+            ]
+          },
+          {
+            "id": "6bc352e4-060f-472f-ae85-5c525dd68aae",
+            "name": "noise",
+            "type": "NOISE",
+            "linkIds": [
+              22
+            ],
+            "localized_name": "ノイズ",
+            "label": "ノイズ",
+            "pos": [
+              51,
+              204
+            ]
+          },
+          {
+            "id": "b7d6092b-aa81-45ed-929a-891a85447371",
+            "name": "model",
+            "type": "MODEL",
+            "linkIds": [
+              16
+            ],
+            "localized_name": "model",
+            "label": "モデル",
+            "pos": [
+              51,
+              144
+            ]
+          },
+          {
+            "id": "f4c7e320-4617-4281-b9ad-06b95f488757",
+            "name": "clip",
+            "type": "CLIP",
+            "linkIds": [
+              59
+            ],
+            "localized_name": "clip",
+            "label": "テキストエンコーダ",
+            "pos": [
+              51,
+              264
+            ]
+          },
+          {
+            "id": "0646fde8-84d1-435c-8f02-021091b34c19",
+            "name": "vae",
+            "type": "VAE",
+            "linkIds": [
+              61,
+              62
+            ],
+            "localized_name": "vae",
+            "label": "動画 VAE",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "f244624b-5a8b-4e19-ac4b-754d38062c1d",
+            "name": "vae_1",
+            "type": "VAE",
+            "linkIds": [
+              63,
+              64,
+              65
+            ],
+            "localized_name": "vae_1",
+            "label": "音声 VAE",
+            "pos": [
+              51,
+              224
+            ]
+          },
+          {
+            "id": "9ae67111-48dd-43e9-8ac6-488778773674",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              13
+            ],
+            "localized_name": "幅",
+            "label": "幅",
+            "pos": [
+              51,
+              44
+            ]
+          },
+          {
+            "id": "043ac55e-46a9-487c-a858-774248d3e970",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              14
+            ],
+            "localized_name": "高さ",
+            "label": "高さ",
+            "pos": [
+              51,
+              64
+            ]
+          },
+          {
+            "id": "fb8fca19-6e34-411f-a325-502816498f81",
+            "name": "length",
+            "type": "INT",
+            "linkIds": [
+              15
+            ],
+            "localized_name": "長さ",
+            "label": "フレーム数",
+            "pos": [
+              51,
+              84
+            ]
+          },
+          {
+            "id": "8a6facce-f82e-4e3c-bc23-3a531c591afe",
+            "name": "steps",
+            "type": "INT",
+            "linkIds": [
+              19
+            ],
+            "localized_name": "ステップ",
+            "label": "ステップ数",
+            "pos": [
+              51,
+              184
+            ]
+          },
+          {
+            "id": "b69d8edf-e323-4510-979b-4b765755b1bb",
+            "name": "enabled",
+            "type": "BOOLEAN",
+            "linkIds": [
+              57
+            ],
+            "localized_name": "enabled",
+            "label": "Spectrum 高速化",
+            "pos": [
+              51,
+              244
+            ]
+          },
+          {
+            "id": "51bb04a1-d08b-4c63-8bd7-ae3b67b965e3",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              86
+            ],
+            "label": "プロンプト",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "26e527a7-36ee-4847-9fb9-ddb060ab22fb",
+            "name": "latent",
+            "type": "LATENT",
+            "linkIds": [
+              1
+            ],
+            "localized_name": "latent",
+            "label": "映像",
+            "pos": [
+              24,
+              44
+            ]
+          },
+          {
+            "id": "781cb13b-e6fa-4859-b3a6-c2f18e42753b",
+            "name": "audio",
+            "type": "AUDIO",
+            "linkIds": [
+              3
+            ],
+            "localized_name": "audio",
+            "label": "音声",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 666,
+            "type": "MiniMaxH3ImageToVideo",
+            "pos": [
+              3199.649609375,
+              60
+            ],
+            "size": [
+              400,
+              220
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "MiniMaxH3ImageToVideo"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 9
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 61
+              },
+              {
+                "label": "プロンプト",
+                "localized_name": "プロンプト",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 86
+              },
+              {
+                "localized_name": "幅",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 13
+              },
+              {
+                "localized_name": "高さ",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 14
+              },
+              {
+                "localized_name": "長さ",
+                "name": "length",
+                "type": "INT",
+                "widget": {
+                  "name": "length"
+                },
+                "link": 15
+              },
+              {
+                "localized_name": "最初のフレーム",
+                "name": "first_frame",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 11
+              },
+              {
+                "localized_name": "最後のフレーム",
+                "name": "last_frame",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 12
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ポジティブ",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  31
+                ]
+              },
+              {
+                "localized_name": "潜在",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  34
+                ]
+              }
+            ],
+            "title": "プロンプト入力 / サイズと尺はPlannerで設定",
+            "widgets_values": [
+              "",
+              864,
+              480,
+              124
+            ],
+            "widgets_values_named": {
+              "prompt": "",
+              "width": 864,
+              "height": 480,
+              "length": 124
+            }
+          },
+          {
+            "id": 669,
+            "type": "MiniMaxH3SigmaShift",
+            "pos": [
+              1380,
+              510
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "MiniMaxH3SigmaShift"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 16
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  29
+                ]
+              }
+            ],
+            "title": "MiniMaxH3SigmaShift",
+            "widgets_values": [
+              12,
+              3
+            ],
+            "widgets_values_named": {
+              "shift_video": 12,
+              "shift_audio": 3
+            }
+          },
+          {
+            "id": 6610,
+            "type": "H3PlanSamplerSelect",
+            "pos": [
+              1380,
+              682
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3PlanSamplerSelect"
+            },
+            "inputs": [
+              {
+                "localized_name": "vram_plan",
+                "name": "vram_plan",
+                "type": "H3_VRAM_PLAN",
+                "link": 17
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "サンプラー",
+                "name": "SAMPLER",
+                "type": "SAMPLER",
+                "links": [
+                  24
+                ]
+              }
+            ],
+            "title": "H3PlanSamplerSelect"
+          },
+          {
+            "id": 6611,
+            "type": "BasicScheduler",
+            "pos": [
+              5416.0701171875,
+              60
+            ],
+            "size": [
+              270,
+              106
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "BasicScheduler"
+            },
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 18
+              },
+              {
+                "localized_name": "ステップ",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 19
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "シグマ",
+                "name": "SIGMAS",
+                "type": "SIGMAS",
+                "links": [
+                  25
+                ]
+              }
+            ],
+            "title": "BasicScheduler",
+            "widgets_values": [
+              "simple",
+              20,
+              1
+            ],
+            "widgets_values_named": {
+              "scheduler": "simple",
+              "steps": 20,
+              "denoise": 1
+            }
+          },
+          {
+            "id": 6612,
+            "type": "BasicGuider",
+            "pos": [
+              5416.0701171875,
+              256
+            ],
+            "size": [
+              201,
+              46
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "BasicGuider"
+            },
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 20
+              },
+              {
+                "localized_name": "コンディショニング",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 21
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ガイダー",
+                "name": "GUIDER",
+                "type": "GUIDER",
+                "links": [
+                  23
+                ]
+              }
+            ],
+            "title": "BasicGuider"
+          },
+          {
+            "id": 6613,
+            "type": "SamplerCustomAdvanced",
+            "pos": [
+              5836.0701171875,
+              60
+            ],
+            "size": [
+              221.9,
+              106
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "SamplerCustomAdvanced"
+            },
+            "inputs": [
+              {
+                "localized_name": "ノイズ",
+                "name": "noise",
+                "type": "NOISE",
+                "link": 22
+              },
+              {
+                "localized_name": "ガイダー",
+                "name": "guider",
+                "type": "GUIDER",
+                "link": 23
+              },
+              {
+                "localized_name": "サンプラー",
+                "name": "sampler",
+                "type": "SAMPLER",
+                "link": 24
+              },
+              {
+                "localized_name": "シグマ",
+                "name": "sigmas",
+                "type": "SIGMAS",
+                "link": 25
+              },
+              {
+                "localized_name": "潜在イメージ",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 26
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "出力",
+                "name": "output",
+                "type": "LATENT",
+                "links": [
+                  40
+                ]
+              },
+              {
+                "localized_name": "ノイズ除去出力",
+                "name": "denoised_output",
+                "type": "LATENT",
+                "links": []
+              }
+            ],
+            "title": "SamplerCustomAdvanced"
+          },
+          {
+            "id": 6615,
+            "type": "VAEDecodeAudio",
+            "pos": [
+              6714.524414062499,
+              60
+            ],
+            "size": [
+              163.9,
+              46
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "VAEDecodeAudio"
+            },
+            "inputs": [
+              {
+                "localized_name": "サンプル",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 27
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 63
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "オーディオ",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "links": [
+                  42
+                ]
+              }
+            ],
+            "title": "VAEDecodeAudio"
+          },
+          {
+            "id": 6620,
+            "type": "H3MemoryOptimization",
+            "pos": [
+              2030,
+              60
+            ],
+            "size": [
+              311.978515625,
+              154
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3MemoryOptimization"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 29
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  30
+                ]
+              }
+            ],
+            "title": "H3MemoryOptimization",
+            "widgets_values": [
+              "auto",
+              "auto",
+              4096,
+              true,
+              "Auto",
+              "Forced",
+              "Auto",
+              "Lower VRAM (slower)"
+            ],
+            "widgets_values_named": {
+              "fused_qkv": "auto",
+              "mlp_memory": "auto",
+              "chunk_rows": 4096,
+              "preserve_precision": true,
+              "precision_mode": "Auto",
+              "qkv_streaming_mode": "Forced",
+              "embedding_memory_mode": "Auto",
+              "kitchen_v_memory_mode": "Lower VRAM (slower)"
+            }
+          },
+          {
+            "id": 6622,
+            "type": "H3AIMDOResidencyLimiter",
+            "pos": [
+              2634.9,
+              60
+            ],
+            "size": [
+              298.30859375,
+              58
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3AIMDOResidencyLimiter"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 30
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  45
+                ]
+              }
+            ],
+            "title": "H3AIMDOResidencyLimiter",
+            "widgets_values": [
+              "0 blocks"
+            ],
+            "widgets_values_named": {
+              "residency": "0 blocks"
+            }
+          },
+          {
+            "id": 6623,
+            "type": "H3QwenPhaseVBARRelease",
+            "pos": [
+              3749.649609375,
+              60
+            ],
+            "size": [
+              243.2349609375,
+              46
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3QwenPhaseVBARRelease"
+            },
+            "inputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 31
+              },
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 32
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "links": [
+                  33
+                ]
+              },
+              {
+                "localized_name": "release_report",
+                "name": "release_report",
+                "type": "STRING",
+                "links": [
+                  37
+                ]
+              }
+            ],
+            "title": "H3QwenPhaseVBARRelease"
+          },
+          {
+            "id": 6624,
+            "type": "H3StrictConditioningPhaseRelease",
+            "pos": [
+              4349.649609375,
+              60
+            ],
+            "size": [
+              446.4205078125,
+              118
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3StrictConditioningPhaseRelease"
+            },
+            "inputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 33
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 34
+              },
+              {
+                "localized_name": "qwen_release_report",
+                "name": "qwen_release_report",
+                "type": "STRING",
+                "widget": {
+                  "name": "qwen_release_report"
+                },
+                "link": 37
+              },
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 35
+              },
+              {
+                "localized_name": "video_vae",
+                "name": "video_vae",
+                "type": "VAE",
+                "link": 62
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "links": [
+                  52
+                ]
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  26,
+                  53
+                ]
+              },
+              {
+                "localized_name": "release_report",
+                "name": "release_report",
+                "type": "STRING",
+                "links": [
+                  39
+                ]
+              }
+            ],
+            "title": "H3StrictConditioningPhaseRelease",
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "qwen_release_report": ""
+            }
+          },
+          {
+            "id": 6625,
+            "type": "H3ModelAfterPhaseRelease",
+            "pos": [
+              4946.0701171875,
+              60
+            ],
+            "size": [
+              300.808203125,
+              58
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3ModelAfterPhaseRelease"
+            },
+            "inputs": [
+              {
+                "localized_name": "release_report",
+                "name": "release_report",
+                "type": "STRING",
+                "widget": {
+                  "name": "release_report"
+                },
+                "link": 39
+              },
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 38
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  18,
+                  20,
+                  41
+                ]
+              }
+            ],
+            "title": "H3ModelAfterPhaseRelease",
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "release_report": ""
+            }
+          },
+          {
+            "id": 6626,
+            "type": "H3StrictDenoisePhaseRelease",
+            "pos": [
+              6207.970117187499,
+              60
+            ],
+            "size": [
+              356.554296875,
+              46
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3StrictDenoisePhaseRelease"
+            },
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 40
+              },
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 41
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "links": [
+                  27,
+                  43
+                ]
+              },
+              {
+                "localized_name": "release_report",
+                "name": "release_report",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "title": "H3StrictDenoisePhaseRelease"
+          },
+          {
+            "id": 6627,
+            "type": "H3StrictAudioVAEPhaseRelease",
+            "pos": [
+              7028.424414062499,
+              60
+            ],
+            "size": [
+              371.6890625,
+              66
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3StrictAudioVAEPhaseRelease"
+            },
+            "inputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "link": 42
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 43
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 64
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "links": [
+                  3
+                ]
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  1
+                ]
+              },
+              {
+                "localized_name": "release_report",
+                "name": "release_report",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "title": "H3StrictAudioVAEPhaseRelease"
+          },
+          {
+            "id": 130,
+            "type": "H3SamplingBackendApply",
+            "pos": [
+              3199.649609375,
+              370
+            ],
+            "size": [
+              360,
+              180
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3SamplingBackendApply"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 45
+              },
+              {
+                "localized_name": "execution_plan",
+                "name": "execution_plan",
+                "type": "H3_VRAM_PLAN",
+                "link": 46
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  56
+                ]
+              },
+              {
+                "localized_name": "BACKEND_REPORT",
+                "name": "BACKEND_REPORT",
+                "type": "STRING",
+                "links": []
+              }
+            ]
+          },
+          {
+            "id": 131,
+            "type": "SpectrumApplyMiniMaxH3",
+            "pos": [
+              3749.649609375,
+              196
+            ],
+            "size": [
+              450,
+              850
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "SpectrumApplyMiniMaxH3"
+            },
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 56
+              },
+              {
+                "localized_name": "enabled",
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "enabled"
+                },
+                "link": 57
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  38
+                ]
+              }
+            ],
+            "widgets_values": [
+              true,
+              0.5,
+              1,
+              0.1,
+              2,
+              0.75,
+              1,
+              1,
+              4,
+              false,
+              "system_ram",
+              true,
+              false,
+              false,
+              false,
+              0,
+              "system_ram",
+              "off",
+              0.65,
+              false,
+              false,
+              "coordinate_rls",
+              "hard_clip",
+              0.4,
+              "no_attenuation",
+              "balanced"
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "blend_weight": 0.5,
+              "degree": 1,
+              "ridge_lambda": 0.1,
+              "window_size": 2,
+              "flex_window": 0.75,
+              "warmup_steps": 1,
+              "tail_actual_steps": 1,
+              "max_history": 4,
+              "debug": false,
+              "history_storage": "system_ram",
+              "bootstrap_first_forecast": true,
+              "anchor_residual_feedback": false,
+              "selective_rollback_correction": false,
+              "offline_smoothing_replay": false,
+              "audio_blend_weight": 0,
+              "offline_archive_storage": "system_ram",
+              "model_aware_mode": "off",
+              "model_aware_risk_threshold": 0.65,
+              "model_aware_trust_shrinkage": false,
+              "model_aware_replay_generic_correction": false,
+              "generic_correction_mode": "coordinate_rls",
+              "generic_correction_limiter": "hard_clip",
+              "generic_correction_limit": 0.4,
+              "generic_correction_attenuation": "no_attenuation",
+              "sa_pece_forecast_policy": "balanced"
+            }
+          },
+          {
+            "id": 6644,
+            "type": "H3QwenVBARWatermarkLimit",
+            "pos": [
+              1380,
+              830
+            ],
+            "size": [
+              414.749609375,
+              58
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3QwenVBARWatermarkLimit"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 47
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "links": [
+                  32,
+                  35,
+                  51
+                ]
+              }
+            ],
+            "title": "H3QwenVBARWatermarkLimit",
+            "widgets_values": [
+              32768
+            ],
+            "widgets_values_named": {
+              "limit_mib": 32768
+            }
+          },
+          {
+            "id": 6645,
+            "type": "H3QwenVBARRangeW2",
+            "pos": [
+              690,
+              1644
+            ],
+            "size": [
+              386.831640625,
+              82
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3QwenVBARRangeW2"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 59
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "links": [
+                  47
+                ]
+              }
+            ],
+            "title": "H3QwenVBARRangeW2",
+            "widgets_values": [
+              true,
+              "stock_guarded_sweep"
+            ],
+            "widgets_values_named": {
+              "enabled": true,
+              "backend": "stock_guarded_sweep"
+            }
+          },
+          {
+            "id": 6658,
+            "type": "H3FinalLayerPreGate",
+            "pos": [
+              2634.9,
+              208
+            ],
+            "size": [
+              414.749609375,
+              82
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3FinalLayerPreGate"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 49
+              },
+              {
+                "localized_name": "vram_plan",
+                "name": "vram_plan",
+                "type": "H3_VRAM_PLAN",
+                "link": 50
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "title": "H3 Final Layer PreGate (pinned, before the text encode)",
+            "widgets_values": [
+              "pinned"
+            ],
+            "widgets_values_named": {
+              "final_layer": "pinned"
+            }
+          },
+          {
+            "id": 6659,
+            "type": "H3TextVisionBoundary",
+            "pos": [
+              2030,
+              304
+            ],
+            "size": [
+              454.9,
+              82
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3TextVisionBoundary"
+            },
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 51
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  49
+                ]
+              }
+            ],
+            "title": "H3 Text Vision Boundary ・ 画像処理後のメモリ解放",
+            "widgets_values": [
+              "a1_a2_a3"
+            ],
+            "widgets_values_named": {
+              "mode": "a1_a2_a3"
+            }
+          },
+          {
+            "id": 6660,
+            "type": "H3AudioGuide",
+            "pos": [
+              4946.0701171875,
+              208
+            ],
+            "size": [
+              320,
+              98
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "H3AudioGuide"
+            },
+            "inputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 52
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 53
+              },
+              {
+                "localized_name": "audio_guide",
+                "name": "audio_guide",
+                "shape": 7,
+                "type": "H3_AUDIO_GUIDE",
+                "link": 54
+              },
+              {
+                "localized_name": "audio_vae",
+                "name": "audio_vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": 65
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  21
+                ]
+              }
+            ],
+            "title": "H3AudioGuide"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 9,
+            "origin_id": 6658,
+            "origin_slot": 0,
+            "target_id": 666,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 18,
+            "origin_id": 6625,
+            "origin_slot": 0,
+            "target_id": 6611,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 20,
+            "origin_id": 6625,
+            "origin_slot": 0,
+            "target_id": 6612,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 21,
+            "origin_id": 6660,
+            "origin_slot": 0,
+            "target_id": 6612,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 23,
+            "origin_id": 6612,
+            "origin_slot": 0,
+            "target_id": 6613,
+            "target_slot": 1,
+            "type": "GUIDER"
+          },
+          {
+            "id": 24,
+            "origin_id": 6610,
+            "origin_slot": 0,
+            "target_id": 6613,
+            "target_slot": 2,
+            "type": "SAMPLER"
+          },
+          {
+            "id": 25,
+            "origin_id": 6611,
+            "origin_slot": 0,
+            "target_id": 6613,
+            "target_slot": 3,
+            "type": "SIGMAS"
+          },
+          {
+            "id": 26,
+            "origin_id": 6624,
+            "origin_slot": 1,
+            "target_id": 6613,
+            "target_slot": 4,
+            "type": "LATENT"
+          },
+          {
+            "id": 27,
+            "origin_id": 6626,
+            "origin_slot": 0,
+            "target_id": 6615,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 29,
+            "origin_id": 669,
+            "origin_slot": 0,
+            "target_id": 6620,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 30,
+            "origin_id": 6620,
+            "origin_slot": 0,
+            "target_id": 6622,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 31,
+            "origin_id": 666,
+            "origin_slot": 0,
+            "target_id": 6623,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 32,
+            "origin_id": 6644,
+            "origin_slot": 0,
+            "target_id": 6623,
+            "target_slot": 1,
+            "type": "CLIP"
+          },
+          {
+            "id": 33,
+            "origin_id": 6623,
+            "origin_slot": 0,
+            "target_id": 6624,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 34,
+            "origin_id": 666,
+            "origin_slot": 1,
+            "target_id": 6624,
+            "target_slot": 1,
+            "type": "LATENT"
+          },
+          {
+            "id": 37,
+            "origin_id": 6623,
+            "origin_slot": 1,
+            "target_id": 6624,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 35,
+            "origin_id": 6644,
+            "origin_slot": 0,
+            "target_id": 6624,
+            "target_slot": 3,
+            "type": "CLIP"
+          },
+          {
+            "id": 39,
+            "origin_id": 6624,
+            "origin_slot": 2,
+            "target_id": 6625,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 38,
+            "origin_id": 131,
+            "origin_slot": 0,
+            "target_id": 6625,
+            "target_slot": 1,
+            "type": "MODEL"
+          },
+          {
+            "id": 40,
+            "origin_id": 6613,
+            "origin_slot": 0,
+            "target_id": 6626,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 41,
+            "origin_id": 6625,
+            "origin_slot": 0,
+            "target_id": 6626,
+            "target_slot": 1,
+            "type": "MODEL"
+          },
+          {
+            "id": 42,
+            "origin_id": 6615,
+            "origin_slot": 0,
+            "target_id": 6627,
+            "target_slot": 0,
+            "type": "AUDIO"
+          },
+          {
+            "id": 43,
+            "origin_id": 6626,
+            "origin_slot": 0,
+            "target_id": 6627,
+            "target_slot": 1,
+            "type": "LATENT"
+          },
+          {
+            "id": 45,
+            "origin_id": 6622,
+            "origin_slot": 0,
+            "target_id": 130,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 56,
+            "origin_id": 130,
+            "origin_slot": 0,
+            "target_id": 131,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 47,
+            "origin_id": 6645,
+            "origin_slot": 0,
+            "target_id": 6644,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 49,
+            "origin_id": 6659,
+            "origin_slot": 0,
+            "target_id": 6658,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 51,
+            "origin_id": 6644,
+            "origin_slot": 0,
+            "target_id": 6659,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 52,
+            "origin_id": 6624,
+            "origin_slot": 0,
+            "target_id": 6660,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 53,
+            "origin_id": 6624,
+            "origin_slot": 1,
+            "target_id": 6660,
+            "target_slot": 1,
+            "type": "LATENT"
+          },
+          {
+            "id": 3,
+            "origin_id": 6627,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "AUDIO"
+          },
+          {
+            "id": 1,
+            "origin_id": 6627,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 61,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 666,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 62,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 6624,
+            "target_slot": 4,
+            "type": "VAE"
+          },
+          {
+            "id": 11,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 666,
+            "target_slot": 6,
+            "type": "IMAGE"
+          },
+          {
+            "id": 12,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 666,
+            "target_slot": 7,
+            "type": "IMAGE"
+          },
+          {
+            "id": 16,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 669,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 6610,
+            "target_slot": 0,
+            "type": "H3_VRAM_PLAN"
+          },
+          {
+            "id": 46,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 130,
+            "target_slot": 1,
+            "type": "H3_VRAM_PLAN"
+          },
+          {
+            "id": 50,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 6658,
+            "target_slot": 1,
+            "type": "H3_VRAM_PLAN"
+          },
+          {
+            "id": 22,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 6613,
+            "target_slot": 0,
+            "type": "NOISE"
+          },
+          {
+            "id": 63,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 6615,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 64,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 6627,
+            "target_slot": 2,
+            "type": "VAE"
+          },
+          {
+            "id": 65,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 6660,
+            "target_slot": 3,
+            "type": "VAE"
+          },
+          {
+            "id": 59,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 6645,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 54,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 6660,
+            "target_slot": 2,
+            "type": "H3_AUDIO_GUIDE"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 666,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 14,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 666,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 15,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 666,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 19,
+            "origin_id": -10,
+            "origin_slot": 12,
+            "target_id": 6611,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 57,
+            "origin_id": -10,
+            "origin_slot": 13,
+            "target_id": 131,
+            "target_slot": 1,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 86,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 666,
+            "target_slot": 2,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.61.21",
+    "h3_workflow": {
+      "backend": "Kitchen",
+      "spectrum_enabled": true
+    },
+    "ds": {
+      "scale": 0.58,
+      "offset": [
+        80,
+        152
+      ]
+    }
+  },
+  "version": 0.4
+}

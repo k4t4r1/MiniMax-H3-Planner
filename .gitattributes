@@ -1,0 +1,6 @@
+# Keep distributed files byte-stable on Windows and Linux.
+* -text
+*.dll binary
+*.png binary
+*.py diff=python
+*.md diff=markdown

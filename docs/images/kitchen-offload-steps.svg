@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 670" width="1100" height="670" role="img"><title>Kitchen RAM退避の所要時間と他プロセスのGPUエンジン使用率</title><rect width="1100" height="670" fill="#fafaf7"/><g font-family="Segoe UI,Yu Gothic UI,Meiryo,sans-serif" fill="#182e3a">
+<text x="40" y="44" font-size="26" font-weight="700" text-anchor="start" fill="#182e3a">KitchenのRAM退避  ｜  20 ステップの所要時間と外部負荷</text>
+<text x="40" y="75" font-size="16" font-weight="400" text-anchor="start" fill="#182e3a">2560×1440   /   362 フレーム   /   FL2VA   /   テキストのみ   /   各方式 1 回</text>
+<circle cx="756" cy="69" r="4.5" fill="#087266"/>
+<text x="769" y="75" font-size="15" font-weight="600" text-anchor="start" fill="#087266">順次 4,096 行</text>
+<rect x="910" y="65" width="8" height="8" fill="#c25221" />
+<text x="927" y="75" font-size="15" font-weight="600" text-anchor="start" fill="#c25221">並行 2,048 行</text>
+<text x="40" y="121" font-size="17" font-weight="700" text-anchor="start" fill="#182e3a">モデル計算の所要時間（秒）</text>
+<rect x="470.5" y="138" width="294" height="177" fill="#feeed8"/>
+<path d="M89 315.0L1050 315.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="320.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,120</text>
+<path d="M89 285.5L1050 285.5" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="290.5" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,160</text>
+<path d="M89 256.0L1050 256.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="261.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,200</text>
+<path d="M89 226.5L1050 226.5" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="231.5" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,240</text>
+<path d="M89 197.0L1050 197.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="202.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,280</text>
+<path d="M89 167.5L1050 167.5" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="172.5" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,320</text>
+<path d="M89 138.0L1050 138.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="143.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">1,360</text>
+<polyline points="103.00,231.94 152.00,238.99 201.00,226.63 250.00,248.49 299.00,215.95 348.00,173.84 397.00,239.36 446.00,281.04 495.00,275.20 544.00,275.82 593.00,274.82 642.00,268.01 691.00,274.86 740.00,272.59 789.00,264.29 838.00,242.94 887.00,268.53 936.00,272.53 985.00,250.96 1034.00,245.72" fill="none" stroke="#087266" stroke-width="2.7"/>
+<circle cx="103" cy="231.9398" r="4.5" fill="#087266"/>
+<circle cx="152" cy="238.98720250000002" r="4.5" fill="#087266"/>
+<circle cx="201" cy="226.62795625000007" r="4.5" fill="#087266"/>
+<circle cx="250" cy="248.48745624999998" r="4.5" fill="#087266"/>
+<circle cx="299" cy="215.95116875000002" r="4.5" fill="#087266"/>
+<circle cx="348" cy="173.8355675" r="4.5" fill="#087266"/>
+<circle cx="397" cy="239.36111499999993" r="4.5" fill="#087266"/>
+<circle cx="446" cy="281.04380374999994" r="4.5" fill="#087266"/>
+<circle cx="495" cy="275.19557625000004" r="4.5" fill="#087266"/>
+<circle cx="544" cy="275.8225249999999" r="4.5" fill="#087266"/>
+<circle cx="593" cy="274.82409750000005" r="4.5" fill="#087266"/>
+<circle cx="642" cy="268.00922875" r="4.5" fill="#087266"/>
+<circle cx="691" cy="274.8648075000001" r="4.5" fill="#087266"/>
+<circle cx="740" cy="272.58792374999996" r="4.5" fill="#087266"/>
+<circle cx="789" cy="264.28573874999995" r="4.5" fill="#087266"/>
+<circle cx="838" cy="242.93821125" r="4.5" fill="#087266"/>
+<circle cx="887" cy="268.53041999999994" r="4.5" fill="#087266"/>
+<circle cx="936" cy="272.53150500000004" r="4.5" fill="#087266"/>
+<circle cx="985" cy="250.96125249999994" r="4.5" fill="#087266"/>
+<circle cx="1034" cy="245.71880750000008" r="4.5" fill="#087266"/>
+<polyline points="103.00,283.32 152.00,297.20 201.00,260.91 250.00,223.40 299.00,198.65 348.00,232.59 397.00,228.90 446.00,231.38 495.00,198.83 544.00,202.99 593.00,191.93 642.00,180.72 691.00,168.29 740.00,166.41 789.00,185.44 838.00,205.14 887.00,234.11 936.00,239.74 985.00,238.69 1034.00,229.93" fill="none" stroke="#c25221" stroke-width="2.7"/>
+<rect x="99" y="279.3219412500001" width="8" height="8" fill="#c25221" />
+<rect x="148" y="293.19579125" width="8" height="8" fill="#c25221" />
+<rect x="197" y="256.91005375" width="8" height="8" fill="#c25221" />
+<rect x="246" y="219.40183624999997" width="8" height="8" fill="#c25221" />
+<rect x="295" y="194.64912375000006" width="8" height="8" fill="#c25221" />
+<rect x="344" y="228.58695625000001" width="8" height="8" fill="#c25221" />
+<rect x="393" y="224.8985712500001" width="8" height="8" fill="#c25221" />
+<rect x="442" y="227.3759075" width="8" height="8" fill="#c25221" />
+<rect x="491" y="194.82826250000002" width="8" height="8" fill="#c25221" />
+<rect x="540" y="198.98754125" width="8" height="8" fill="#c25221" />
+<rect x="589" y="187.92533624999993" width="8" height="8" fill="#c25221" />
+<rect x="638" y="176.71577874999994" width="8" height="8" fill="#c25221" />
+<rect x="687" y="164.28868250000005" width="8" height="8" fill="#c25221" />
+<rect x="736" y="162.40569750000003" width="8" height="8" fill="#c25221" />
+<rect x="785" y="181.4361475000001" width="8" height="8" fill="#c25221" />
+<rect x="834" y="201.14288499999992" width="8" height="8" fill="#c25221" />
+<rect x="883" y="230.10627999999997" width="8" height="8" fill="#c25221" />
+<rect x="932" y="235.73841999999996" width="8" height="8" fill="#c25221" />
+<rect x="981" y="234.68799875000002" width="8" height="8" fill="#c25221" />
+<rect x="1030" y="225.93166125" width="8" height="8" fill="#c25221" />
+<text x="103" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">1</text>
+<text x="152" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">2</text>
+<text x="201" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">3</text>
+<text x="250" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">4</text>
+<text x="299" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">5</text>
+<text x="348" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">6</text>
+<text x="397" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">7</text>
+<text x="446" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">8</text>
+<text x="495" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">9</text>
+<text x="544" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">10</text>
+<text x="593" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">11</text>
+<text x="642" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">12</text>
+<text x="691" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">13</text>
+<text x="740" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">14</text>
+<text x="789" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">15</text>
+<text x="838" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">16</text>
+<text x="887" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">17</text>
+<text x="936" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">18</text>
+<text x="985" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">19</text>
+<text x="1034" y="336" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">20</text>
+<text x="40" y="358" font-size="17" font-weight="700" text-anchor="start" fill="#182e3a">同じGPUエンジンを使う他プロセスの負荷（%）</text>
+<rect x="470.5" y="375" width="294" height="177" fill="#feeed8"/>
+<path d="M89 552.0L1050 552.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="557.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">0</text>
+<path d="M89 526.7142857142858L1050 526.7142857142858" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="531.7142857142858" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">2</text>
+<path d="M89 501.42857142857144L1050 501.42857142857144" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="506.42857142857144" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">4</text>
+<path d="M89 476.1428571428571L1050 476.1428571428571" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="481.1428571428571" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">6</text>
+<path d="M89 450.8571428571429L1050 450.8571428571429" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="455.8571428571429" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">8</text>
+<path d="M89 425.57142857142856L1050 425.57142857142856" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="430.57142857142856" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">10</text>
+<path d="M89 400.2857142857143L1050 400.2857142857143" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="405.2857142857143" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">12</text>
+<path d="M89 375.0L1050 375.0" stroke="#d6dcdd" fill="none"/>
+<text x="74" y="380.0" font-size="14" font-weight="400" text-anchor="end" fill="#182e3a">14</text>
+<polyline points="103.00,467.25 152.00,479.24 201.00,467.40 250.00,487.17 299.00,436.02 348.00,397.21 397.00,469.80 446.00,538.11 495.00,541.63 544.00,537.83 593.00,528.09 642.00,523.11 691.00,537.16 740.00,532.91 789.00,527.17 838.00,502.25 887.00,531.64 936.00,538.23 985.00,510.63 1034.00,503.44" fill="none" stroke="#087266" stroke-width="2.7"/>
+<circle cx="103" cy="467.2498714285714" r="4.5" fill="#087266"/>
+<circle cx="152" cy="479.2428857142857" r="4.5" fill="#087266"/>
+<circle cx="201" cy="467.40032142857143" r="4.5" fill="#087266"/>
+<circle cx="250" cy="487.17375" r="4.5" fill="#087266"/>
+<circle cx="299" cy="436.02201428571425" r="4.5" fill="#087266"/>
+<circle cx="348" cy="397.2059142857143" r="4.5" fill="#087266"/>
+<circle cx="397" cy="469.8012" r="4.5" fill="#087266"/>
+<circle cx="446" cy="538.1092928571429" r="4.5" fill="#087266"/>
+<circle cx="495" cy="541.6341214285715" r="4.5" fill="#087266"/>
+<circle cx="544" cy="537.8349428571428" r="4.5" fill="#087266"/>
+<circle cx="593" cy="528.0948857142857" r="4.5" fill="#087266"/>
+<circle cx="642" cy="523.1060142857143" r="4.5" fill="#087266"/>
+<circle cx="691" cy="537.1560214285714" r="4.5" fill="#087266"/>
+<circle cx="740" cy="532.9080214285714" r="4.5" fill="#087266"/>
+<circle cx="789" cy="527.1719571428571" r="4.5" fill="#087266"/>
+<circle cx="838" cy="502.24782857142856" r="4.5" fill="#087266"/>
+<circle cx="887" cy="531.6386785714285" r="4.5" fill="#087266"/>
+<circle cx="936" cy="538.2256071428571" r="4.5" fill="#087266"/>
+<circle cx="985" cy="510.63130714285717" r="4.5" fill="#087266"/>
+<circle cx="1034" cy="503.44257857142856" r="4.5" fill="#087266"/>
+<polyline points="103.00,515.07 152.00,531.86 201.00,509.54 250.00,486.59 299.00,468.10 348.00,487.38 397.00,479.09 446.00,485.26 495.00,476.42 544.00,479.67 593.00,476.91 642.00,467.37 691.00,460.28 740.00,457.80 789.00,467.28 838.00,480.45 887.00,502.18 936.00,511.52 985.00,507.56 1034.00,500.93" fill="none" stroke="#c25221" stroke-width="2.7"/>
+<rect x="99" y="511.0740071428571" width="8" height="8" fill="#c25221" />
+<rect x="148" y="527.8649857142857" width="8" height="8" fill="#c25221" />
+<rect x="197" y="505.5414928571429" width="8" height="8" fill="#c25221" />
+<rect x="246" y="482.58965" width="8" height="8" fill="#c25221" />
+<rect x="295" y="464.09694285714284" width="8" height="8" fill="#c25221" />
+<rect x="344" y="483.3848857142857" width="8" height="8" fill="#c25221" />
+<rect x="393" y="475.09496428571424" width="8" height="8" fill="#c25221" />
+<rect x="442" y="481.2570928571429" width="8" height="8" fill="#c25221" />
+<rect x="491" y="472.41720714285714" width="8" height="8" fill="#c25221" />
+<rect x="540" y="475.67147857142857" width="8" height="8" fill="#c25221" />
+<rect x="589" y="472.9128071428571" width="8" height="8" fill="#c25221" />
+<rect x="638" y="463.3712428571429" width="8" height="8" fill="#c25221" />
+<rect x="687" y="456.2798642857143" width="8" height="8" fill="#c25221" />
+<rect x="736" y="453.7968071428571" width="8" height="8" fill="#c25221" />
+<rect x="785" y="463.2776857142857" width="8" height="8" fill="#c25221" />
+<rect x="834" y="476.4502785714286" width="8" height="8" fill="#c25221" />
+<rect x="883" y="498.18461428571425" width="8" height="8" fill="#c25221" />
+<rect x="932" y="507.5150428571429" width="8" height="8" fill="#c25221" />
+<rect x="981" y="503.5628857142857" width="8" height="8" fill="#c25221" />
+<rect x="1030" y="496.93044285714285" width="8" height="8" fill="#c25221" />
+<text x="103" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">1</text>
+<text x="152" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">2</text>
+<text x="201" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">3</text>
+<text x="250" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">4</text>
+<text x="299" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">5</text>
+<text x="348" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">6</text>
+<text x="397" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">7</text>
+<text x="446" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">8</text>
+<text x="495" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">9</text>
+<text x="544" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">10</text>
+<text x="593" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">11</text>
+<text x="642" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">12</text>
+<text x="691" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">13</text>
+<text x="740" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">14</text>
+<text x="789" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">15</text>
+<text x="838" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">16</text>
+<text x="887" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">17</text>
+<text x="936" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">18</text>
+<text x="985" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">19</text>
+<text x="1034" y="573" font-size="13" font-weight="400" text-anchor="middle" fill="#182e3a">20</text>
+<text x="40" y="611" font-size="16" font-weight="700" text-anchor="start" fill="#182e3a">色帯の 9〜14 ステップで、並行転送のモデル計算は合計 721.6 秒長く、他プロセスの負荷は 1.47% → 6.52%。</text>
+<text x="40" y="641" font-size="14" font-weight="400" text-anchor="start" fill="#182e3a">負荷はWindows PDHのeng_0_3Dを時間加重平均。ステップは別日の同じ番号で、同時刻の測定ではありません。</text>
+</g></svg>

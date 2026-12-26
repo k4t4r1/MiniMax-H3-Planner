@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-h3-model-loaders"
+version = "1.0.0"
+authors = [{ name = "katari" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+description = "Role-aware MiniMax H3 model loaders and model LoRA stack for ComfyUI"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.comfy]
+DisplayName = "H3 Model Loaders"
+requires-comfyui = ">=0.42.1"
